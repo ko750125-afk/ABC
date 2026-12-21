@@ -1,8 +1,9 @@
 import voicePack from "./voice.json";
 import { scenes, type Scene } from "./course";
 import day from "./day-lines.json";
+import day02 from "./day02-lines.json";
 import legacy from "./lines.json";
-const lines = { ...legacy, ...day };
+const lines = { ...legacy, ...day, ...day02 };
 export type Key = keyof typeof lines;
 export type Cue = {
   id: Key | "wait" | "hide" | "reveal";
@@ -19,7 +20,7 @@ export type Shot = {
   total: number;
   open: number;
 };
-export type Mode = Scene | "coach" | "lesson" | "song" | "film";
+export type Mode = Scene | "coach" | "day02" | "lesson" | "song" | "film";
 export const lesson: (Key | number)[] = [
   "start",
   "pop",
@@ -96,9 +97,11 @@ export function unlock() {
 export function decode(k: Key) {
   if (!buffers.has(k)) {
     const promise = fetch(
-      Object.hasOwn(day, k)
-        ? "/day01/" + k + ".wav"
-        : voicePack.folder + k + "." + voicePack.ext,
+      Object.hasOwn(day02, k)
+        ? "/day02/" + k + ".wav"
+        : Object.hasOwn(day, k)
+          ? "/day01/" + k + ".wav"
+          : voicePack.folder + k + "." + voicePack.ext,
     )
       .then((r) => r.arrayBuffer())
       .then((b) => ctx.decodeAudioData(b))
@@ -134,7 +137,7 @@ export async function timeline(mode: Mode, clips: Key[] = []) {
         ? film
         : mode === "song"
           ? song
-          : mode === "coach"
+          : mode === "coach" || mode === "day02"
             ? clips
             : scenes[mode];
   const tracks = await Promise.all(
@@ -260,7 +263,11 @@ export function playMovie(cues: Cue[], mode: Mode, offset: number, rate = 1) {
     523, 659, 784, 659, 880, 784, 659, 587, 523, 659, 784, 988, 880, 784, 587,
     523,
   ];
-  for (let i = 0; mode !== "coach" && origin + i * beat < total; i++) {
+  for (
+    let i = 0;
+    mode !== "coach" && mode !== "day02" && origin + i * beat < total;
+    i++
+  ) {
     const t = origin + i * beat;
     if (t < offset) continue;
     const at = start + t,

@@ -9,6 +9,7 @@ import {
   LockKeyhole,
   Volume2,
 } from "lucide-react";
+import { Day02 } from "@/components/day02";
 import { Writing } from "@/components/writing";
 import { Movie } from "@/components/movie";
 import { Choose, Talk } from "@/components/practice";
@@ -133,6 +134,7 @@ function Egg({ done }: { done: () => void }) {
   );
 }
 export default function Page() {
+  const [day2, setDay2] = useState(false);
   const [progress, update] = useState(fresh),
     [pos, setPos] = useState(fresh),
     [active, show] = useState(-1),
@@ -302,6 +304,7 @@ export default function Page() {
       />
     );
   }
+  if (day2) return <Day02 exit={() => setDay2(false)} />;
   return (
     <main className={active === -1 && !writing ? "home" : "lesson"}>
       <header>
@@ -379,6 +382,27 @@ export default function Page() {
               <img className="pet" src="/art/momo.webp" alt="친구가 된 모모" />
             )}
           </section>
+          {complete && (
+            <button
+              className="write-link"
+              disabled={progress.date === day}
+              onClick={() => {
+                unlock();
+                setDay2(true);
+              }}
+            >
+              <img src="/art/d2-tiger.webp" alt="" />
+              <div>
+                <strong>DAY 02 · 사라진 T</strong>
+                <span>
+                  {progress.date === day
+                    ? "내일 새로운 모험이 열려요"
+                    : "T t · M m · 호랑이와 보물 지도"}
+                </span>
+              </div>
+              <ChevronRight />
+            </button>
+          )}
           {complete && <ResultCard record={progress} />}
           <a href="#writing" className="write-link" aria-label="알파벳 쓰기">
             <img src="/art/writing.webp" alt="" />
@@ -465,7 +489,7 @@ export default function Page() {
             <p className="notice">
               {progress.date === day
                 ? "오늘의 모험을 마쳤어! 좋아하는 미션을 다시 해 봐."
-                : "첫 모험을 마쳤어! 다음 이야기는 준비 중이야."}
+                : "두 번째 모험에서 사라진 T를 찾아보자!"}
             </p>
           ) : (
             <p className="notice">

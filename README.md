@@ -61,3 +61,9 @@ node tools/writing-preview.mjs
 ## 알파벳 쓰기
 
 홈의 알파벳 쓰기 또는 [쓰기 코너](http://127.0.0.1:4317/#writing)에서 시작한다. 오늘 쓰기는 Aa Bb Cc를 1회씩 연습하고 대소문자 짝을 고른다. 자유 연습은 대소문자 52자를 제공한다. 설정과 진도는 이 브라우저의 abc.handwriting.v1에 저장하며 필기 원본은 남기지 않는다. A·B·C는 Gemini, 나머지 자유 연습용 글자는 기존 Zira 음성이다. 쓰기판은 300 단위 기준 대문자 34, 소문자 27 두께로 그리고 파란 색연필 질감을 적용한다. 손글씨 안내 경로와 판정은 src/lib/letters.ts에 있다. Chrome과 로컬 서버를 실행한 상태에서 node tools/writing-desktop.mjs와 node tools/writing-mobile.mjs로 브라우저 검사를 실행할 수 있다.
+
+## DAY 02 이미지와 수업
+- Google Flow에서 호랑이·텐트·지도·돗자리의 학습용, 평가용 및 동작용 투명 소품 원화를 만들고 보관했다.
+- Tt와 Mm을 각각 쓰고 tiger, tent, map, mat을 듣는다. cat의 마지막 글자와 mat의 첫 글자를 찾고 "What’s this?"와 "It’s a cat."을 연습한다.
+- Gemini 22개 대사 원본을 캐릭터별 세 번 생성해 분할했다. 대사 재생에 따라 캐릭터의 입과 몸이 움직이며 소품과 단어가 등장한다.
+- 완료된 DAY 01의 다음 날 DAY 02 버튼이 열린다. 중간에 쉬고 같은 기기에서 이어서 할 수 있다.

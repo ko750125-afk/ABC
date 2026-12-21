@@ -107,9 +107,11 @@ export function Writing({ exit, pair }: { exit: () => void; pair?: string }) {
   function name(c: string) {
     audio.current?.pause();
     const a = new Audio(
-      /[abc]/i.test(c)
-        ? "/day01/letter" + c.toUpperCase() + ".wav"
-        : "/letters/" + c.toUpperCase() + ".wav",
+      /[tm]/i.test(c) && pair
+        ? "/day02/d2" + c.toUpperCase() + ".wav"
+        : /[abc]/i.test(c)
+          ? "/day01/letter" + c.toUpperCase() + ".wav"
+          : "/letters/" + c.toUpperCase() + ".wav",
     );
     audio.current = a;
     void a.play().catch(() => {
@@ -155,7 +157,7 @@ export function Writing({ exit, pair }: { exit: () => void; pair?: string }) {
       start = performance.now();
     const show = (now: number) => {
       const fraction = state.auto
-        ? Math.min(1, ((now - start) % 2100) / 1450)
+        ? Math.min(1, ((now - start) % 1250) / 900)
         : 0;
       const p = guide.getPointAtLength(length * fraction);
       dot.setAttribute("transform", "translate(" + p.x + " " + p.y + ")");

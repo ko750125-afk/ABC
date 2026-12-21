@@ -2,6 +2,14 @@ import { dialogue, type Mode, type Shot } from "./audio";
 import { articulation } from "./visemes";
 type Atlas = Record<string, HTMLImageElement>;
 const ids = [
+  "d2-sprite-tiger",
+  "d2-sprite-tent",
+  "d2-sprite-map",
+  "d2-sprite-mat",
+  "d2-tiger",
+  "d2-tent",
+  "d2-map",
+  "d2-mat",
   "apple",
   "ant",
   "banana",
@@ -108,6 +116,10 @@ export function draw(
       : 0;
     const asking =
       [
+        "d2what",
+        "d2look",
+        "d2change",
+        "d2read",
         "askName",
         "testName",
         "teachName",
@@ -122,7 +134,17 @@ export function draw(
       id === "what";
     const lift = talking ? emphasis : 0;
     const wave = modern
-      ? !fox && ["greet", "hi", "see", "farewell", "wait"].includes(id)
+      ? !fox &&
+        [
+          "greet",
+          "hi",
+          "see",
+          "farewell",
+          "wait",
+          "d2pip",
+          "d2bye",
+          "d2see",
+        ].includes(id)
       : (!fox && talking && id !== "find") ||
         id === "wave" ||
         id === "part" ||
@@ -290,6 +312,48 @@ export function draw(
     if (mode === "coach") {
       if (bird) pip(600, 344, 480 + 36 * emphasis);
       else actor(voice === "l", 600, 510, voice === "l" ? 1.22 : 1.02);
+      return;
+    }
+    if (mode === "day02") {
+      const name =
+        id.startsWith("d2tiger") || id === "d2find"
+          ? "d2-sprite-tiger"
+          : id === "d2tent" || id === "d2look" || id === "d2teachT"
+            ? "d2-sprite-tent"
+            : id === "d2map" || id === "d2end"
+              ? "d2-sprite-map"
+              : id === "d2mat" || id === "d2teachM"
+                ? "d2-sprite-mat"
+                : id === "d2cat" || id === "d2catword"
+                  ? "cat"
+                  : id === "d2matword"
+                    ? "d2-sprite-mat"
+                    : "momo";
+      const enter = ease(e / 0.7),
+        jump = sin(PI * Math.min(1, Math.max(0, e / 1.1)));
+      actor(true, 220, 480, 0.86);
+      actor(false, 975, 480, 0.81);
+      sprite(
+        name,
+        600,
+        404 - 45 * jump + 8 * sin(t * 3),
+        300 + 70 * enter + 24 * open,
+        0.035 * sin(t * 4),
+      );
+      if (["d2pip", "d2find", "d2bye"].includes(id))
+        pip(610, 235 - 45 * jump, 230 + open * 30, 0.15 * sin(t * 7));
+      if (["d2T", "d2M", "d2catword", "d2matword"].includes(id))
+        title(
+          id === "d2T"
+            ? "T t"
+            : id === "d2M"
+              ? "M m"
+              : id === "d2catword"
+                ? "cat"
+                : "mat",
+          119,
+          90,
+        );
       return;
     }
     const one = [

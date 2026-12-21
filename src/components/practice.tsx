@@ -14,36 +14,50 @@ import {
 } from "@/lib/course";
 import lines from "@/lib/day-lines.json";
 
-function Coach({
+export function Coach({
   clip,
   onEnd,
   speed = 1,
+  cinematic = false,
+  onLine,
 }: {
   clip: string;
   onEnd?: () => void;
   speed?: number;
+  cinematic?: boolean;
+  onLine?: (id: string) => void;
 }) {
   const ref = useRef<HTMLCanvasElement>(null),
-    finish = useRef(onEnd);
+    finish = useRef(onEnd),
+    lineCallback = useRef(onLine);
   const [error, fail] = useState(false),
     [version, retry] = useState(0);
   useEffect(() => {
     finish.current = onEnd;
-  }, [onEnd]);
+    lineCallback.current = onLine;
+  }, [onEnd, onLine]);
   useEffect(() => {
     let raf = 0,
       off = false,
       player: ReturnType<typeof playMovie> | undefined;
     unlock();
-    Promise.all([atlas(), timeline("coach", clip.split(" ") as Voice[])])
+    Promise.all([
+      atlas(),
+      timeline(cinematic ? "day02" : "coach", clip.split(" ") as Voice[]),
+    ])
       .then(([art, cues]) => {
         if (off) return;
-        player = playMovie(cues, "coach", 0, speed);
-        let called = false;
+        player = playMovie(cues, cinematic ? "day02" : "coach", 0, speed);
+        let called = false,
+          current = "";
         function tick() {
           if (off || !ref.current || !player) return;
           const frame = player.frame();
-          draw(ref.current, art, "coach", frame);
+          if (frame.cue.id !== current) {
+            current = frame.cue.id;
+            lineCallback.current?.(current);
+          }
+          draw(ref.current, art, cinematic ? "day02" : "coach", frame);
           if (frame.time >= frame.total && !called) {
             called = true;
             finish.current?.();
@@ -60,7 +74,7 @@ function Coach({
       cancelAnimationFrame(raf);
       player?.stop();
     };
-  }, [clip, speed, version]);
+  }, [clip, speed, version, cinematic]);
   return error ? (
     <button
       onClick={() => {

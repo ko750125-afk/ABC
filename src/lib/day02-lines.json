@@ -1,0 +1,90 @@
+{
+  "d2what": {
+    "who": "c",
+    "text": "What’s this?"
+  },
+  "d2cat": {
+    "who": "c",
+    "text": "It’s a cat."
+  },
+  "d2tiger": {
+    "who": "c",
+    "text": "A tiger!"
+  },
+  "d2tent": {
+    "who": "c",
+    "text": "A tent."
+  },
+  "d2T": {
+    "who": "c",
+    "text": "T."
+  },
+  "d2map": {
+    "who": "c",
+    "text": "A map."
+  },
+  "d2mat": {
+    "who": "c",
+    "text": "A mat."
+  },
+  "d2M": {
+    "who": "c",
+    "text": "M."
+  },
+  "d2catword": {
+    "who": "c",
+    "text": "Cat."
+  },
+  "d2matword": {
+    "who": "c",
+    "text": "Mat."
+  },
+  "d2see": {
+    "who": "c",
+    "text": "See you!"
+  },
+  "d2pip": {
+    "who": "b",
+    "text": "Hello! I’m Pip!"
+  },
+  "d2find": {
+    "who": "b",
+    "text": "Look! A tiger!"
+  },
+  "d2bye": {
+    "who": "b",
+    "text": "Bye!"
+  },
+  "d2start": {
+    "who": "l",
+    "text": "어제 고양이의 단어에서 마지막 글자가 사라졌지? 함께 찾아보자!"
+  },
+  "d2look": {
+    "who": "l",
+    "text": "어? 텐트 뒤에 누가 숨어 있어! 잘 들어 봐."
+  },
+  "d2teachT": {
+    "who": "l",
+    "text": "호랑이와 텐트는 같은 소리로 시작해. 글자 이름은 티야."
+  },
+  "d2write": {
+    "who": "l",
+    "text": "큰 글자와 작은 글자를 차례대로 써 보자."
+  },
+  "d2teachM": {
+    "who": "l",
+    "text": "지도와 돗자리도 같은 소리로 시작해. 입술을 붙이고 소리를 내 봐."
+  },
+  "d2read": {
+    "who": "l",
+    "text": "이제 소리를 하나씩 이어서 단어를 읽어 보자."
+  },
+  "d2change": {
+    "who": "l",
+    "text": "첫소리만 바꾸면 어떤 단어가 될까?"
+  },
+  "d2end": {
+    "who": "l",
+    "text": "멋져! 지도에 보물이 표시되어 있어. 다음 모험에서 찾아보자!"
+  }
+}
