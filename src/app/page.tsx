@@ -9,98 +9,303 @@ import {
   LockKeyhole,
   Volume2,
 } from "lucide-react";
+import { Writing } from "@/components/writing";
 import { Movie } from "@/components/movie";
-import { Quiz, Speak, Surf, Gift } from "@/components/activities";
+import { Choose, Talk } from "@/components/practice";
+import {
+  chapter,
+  assessment,
+  fresh,
+  readDay,
+  storageKey,
+  marks,
+  type RecordDay,
+  type Result,
+  type Say,
+} from "@/lib/course";
+import { localDay } from "@/lib/progress";
 import { effect, hush, unlock, speak } from "@/lib/audio";
-import { initial, load, save, finish, localDay } from "@/lib/progress";
 const titles = [
-  "수상한 알",
-  "소라 속 목소리",
-  "코코와 인사해",
-  "별빛 서핑",
-  "리듬 파티",
-  "삐오를 찾아라!",
-  "마지막 도전",
-  "알을 깨워 봐!",
+  "누구의 공일까?",
+  "사과를 든 개미",
+  "바나나 소동",
+  "자동차 속 소리",
+  "이름을 알려 줘",
+  "파도 속 보물",
+  "혼자 해 보기",
+  "모모의 비밀",
 ];
 const types = [
-  "이야기",
-  "듣기",
-  "따라 말하기",
-  "게임",
-  "리듬",
-  "미니 극장",
-  "복습",
-  "보상",
+  "첫인사",
+  "A a · 쓰기",
+  "B b · 쓰기",
+  "C c · 쓰기",
+  "묻고 답하기",
+  "듣고 말하기",
+  "실력 확인",
+  "작별 인사",
 ];
 const covers = [
-  "cover",
-  "listen",
+  "mystery",
+  "walk",
+  "hug",
+  "drive",
   "speak",
   "game",
-  "music",
-  "beach",
-  "hello",
+  "return",
   "jungle",
 ];
+function ResultCard({ record }: { record: RecordDay }) {
+  const missed = record.answers.filter((x) => !x.first);
+  const names: Record<Say, string> = {
+    introduce: "내 이름",
+    ask: "이름 묻기",
+    apple: "apple",
+    ball: "ball",
+    cat: "cat",
+    solo: "혼자 대답",
+  };
+  return (
+    <details className="dayReport" open>
+      <summary>보호자와 함께 보는 DAY 01 기록</summary>
+      <div>
+        {(["picture", "pair", "initial"] as const).map((k, i) => {
+          const a = record.answers.filter((x) => x.kind === k);
+          return (
+            <strong key={k}>
+              {["그림 듣기", "대소문자", "첫소리"][i]}　
+              {a.filter((x) => x.first).length} / {i ? 3 : 6}
+            </strong>
+          );
+        })}
+      </div>
+      <p>첫 시도에 맞힌 수예요.　직접 쓴 글자　A a · B b · C c</p>
+      {missed.length > 0 && (
+        <p>
+          다시 연습할 것　
+          {missed
+            .map(
+              (x) =>
+                (x.kind === "initial" ? "첫소리 " : "") +
+                x.voice.replace("letter", ""),
+            )
+            .join(" · ")}
+        </p>
+      )}
+      <h3>말하기 · 아이가 직접 고른 기록</h3>
+      {marks.map((v, i) => {
+        const list = (Object.keys(names) as Say[])
+          .filter((k) => record.spoken[k] === i)
+          .map((k) => names[k]);
+        return list.length ? (
+          <p key={v}>
+            {v}　{list.join(" · ")}
+          </p>
+        ) : null;
+      })}
+    </details>
+  );
+}
+function Egg({ done }: { done: () => void }) {
+  const [taps, tap] = useState(0);
+  return (
+    <section className="panel practice hatch">
+      <h2>{taps === 3 ? "모모가 깨어났어!" : "알을 세 번 두드려 줘!"}</h2>
+      <button
+        key={taps}
+        disabled={taps === 3}
+        aria-label="알 두드리기"
+        onClick={() => {
+          tap(taps + 1);
+          effect();
+        }}
+      >
+        <img src={taps === 3 ? "/art/momo.webp" : "/art/egg.webp"} alt="" />
+      </button>
+      {taps < 3 ? (
+        <h2>{taps} / 3</h2>
+      ) : (
+        <button className="primary" onClick={done}>
+          비밀 메시지 보기 <ChevronRight />
+        </button>
+      )}
+    </section>
+  );
+}
 export default function Page() {
-  const [progress, update] = useState(initial),
+  const [progress, update] = useState(fresh),
+    [pos, setPos] = useState(fresh),
     [active, show] = useState(-1),
+    [ready, enable] = useState(false),
+    [writing, setWriting] = useState(false),
     [problem, warn] = useState(false),
-    [day, today] = useState(""),
-    [ready, enable] = useState(false);
+    [day, today] = useState("");
   useEffect(() => {
-    const hydrate = () => {
-      update(load());
+    const check = () => {
+      hush();
+      setWriting(location.hash === "#writing");
+      show(-1);
+      window.scrollTo(0, 0);
+    };
+    const id = requestAnimationFrame(() => {
+      const p = readDay();
+      update(p);
+      setPos(p);
       today(localDay());
       enable(true);
-    };
-    const init = requestAnimationFrame(hydrate);
-    const refresh = () => today(localDay());
-    window.addEventListener("focus", refresh);
-    const timer = setInterval(refresh, 60000);
+      check();
+    });
+    window.addEventListener("hashchange", check);
     return () => {
-      cancelAnimationFrame(init);
-      clearInterval(timer);
-      window.removeEventListener("focus", refresh);
+      cancelAnimationFrame(id);
+      window.removeEventListener("hashchange", check);
     };
   }, []);
-  function begin(n: number, p = progress) {
+  function home() {
+    hush();
+    if (location.hash === "#writing")
+      history.replaceState(null, "", location.pathname + location.search);
+    setWriting(false);
+    show(-1);
+    window.scrollTo(0, 0);
+  }
+  function begin(n: number) {
     unlock();
     hush();
-    const next = n === -1 || p.date ? p : { ...p, active: n };
-    if (n >= 0) {
-      warn(!save(next));
-      update(next);
-    }
+    setPos(
+      !progress.date && n === progress.position
+        ? progress
+        : { ...fresh, position: n },
+    );
     show(n);
     window.scrollTo(0, 0);
   }
-  function done() {
-    effect();
-    const next = finish(progress, active);
-    warn(!save(next));
-    update(next);
-    const dest =
-      active === 7
-        ? -1
-        : active === 6 && next.finished.length < 7
-          ? next.active
-          : active + 1;
-    begin(dest, next);
-  }
-  const complete = !!progress.date;
-  const count = progress.finished.length;
-  const current = complete ? 0 : progress.active;
+  const complete = !!progress.date,
+    count = complete ? 8 : progress.position,
+    current = complete ? 0 : progress.position;
   const number = String(active + 1).padStart(2, "0");
+  const replay = complete || active < progress.position;
+  function persist(p: RecordDay) {
+    setPos(p);
+    if (replay) return;
+    update(p);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(p));
+    } catch {
+      warn(true);
+    }
+  }
+  function advance(change: Partial<RecordDay> = {}) {
+    hush();
+    const p = { ...pos, ...change };
+    p.step++;
+    if (p.step >= chapter[active].length) {
+      if (replay) {
+        home();
+        return;
+      }
+      if (active === 7) {
+        effect();
+        p.date = localDay();
+        today(p.date);
+        p.step = 0;
+        persist(p);
+        home();
+        return;
+      }
+      p.position++;
+      p.step = 0;
+      show(p.position);
+    }
+    if (chapter[p.position][p.step] === "check") p.queue = assessment();
+    persist(p);
+    window.scrollTo(0, 0);
+  }
+  const step = chapter[active]?.[pos.step];
+  function activity() {
+    if (!step) return null;
+    if (step === "break")
+      return (
+        <section className="panel practice restDay">
+          <img src="/art/drive.webp" alt="고양이가 탄 차" />
+          <div>
+            <img src="/art/bag.webp" alt="가방" />
+            <img src="/art/ball.webp" alt="공" />
+          </div>
+          <h2>세 쌍을 다 썼어!</h2>
+          <p>잠깐 쉬었다가 공의 주인을 만나자.</p>
+          <div className="choiceBar">
+            <button onClick={home}>쉬었다 할래</button>
+            <button className="primary" onClick={() => advance()}>
+              계속할래 <Play />
+            </button>
+          </div>
+        </section>
+      );
+    if (step === "egg") return <Egg done={() => advance()} />;
+    if (step === "check") {
+      const q = pos.queue[0];
+      const found = (x: Result) => x.kind === q.kind && x.voice === q.voice;
+      const prev = pos.answers.find(found);
+      function log(first: boolean) {
+        return prev
+          ? pos.answers
+          : [...pos.answers, { kind: q.kind, voice: q.voice, first }];
+      }
+      return (
+        <Choose
+          q={q}
+          prior={pos.prior}
+          count={Math.min(12, pos.answers.length + (prev ? 0 : 1))}
+          repeat={!!prev?.retried}
+          miss={() => {
+            if (!prev) persist({ ...pos, answers: log(false) });
+          }}
+          next={(first, prior) => {
+            const answers = log(first),
+              entry = answers.find(found)!;
+            const queue = pos.queue.slice(1);
+            if (!entry.first && !entry.retried) {
+              queue.push({ ...q, guide: undefined });
+            }
+            const change = {
+              answers: answers.map((x) =>
+                found(x) ? { ...x, retried: !x.first } : x,
+              ),
+              queue,
+              prior,
+            };
+            if (queue.length) persist({ ...pos, ...change });
+            else advance(change);
+          }}
+        />
+      );
+    }
+    if (typeof step === "string")
+      return <Movie mode={step} done={() => advance()} />;
+    if ("write" in step)
+      return <Writing pair={step.write} exit={() => advance()} />;
+    if ("say" in step)
+      return (
+        <Talk
+          id={step.say}
+          done={(grade) =>
+            advance({ spoken: { ...pos.spoken, [step.say]: grade } })
+          }
+        />
+      );
+    return (
+      <Choose
+        q={step}
+        prior={pos.prior}
+        next={(_, prior) => advance({ prior })}
+      />
+    );
+  }
   return (
-    <main className={active === -1 ? "home" : "lesson"}>
+    <main className={active === -1 && !writing ? "home" : "lesson"}>
       <header>
-        <button
-          className="brand"
-          onClick={() => begin(-1)}
-          aria-label="ABC 아일랜드 홈"
-        >
+        <button className="brand" onClick={home} aria-label="ABC 아일랜드 홈">
           <img alt="" src="/art/egg.webp" />
           <span>
             <b>A</b>
@@ -110,7 +315,7 @@ export default function Page() {
           아일랜드
         </button>
         <div className="flex items-center gap-3">
-          {active === -1 ? (
+          {active === -1 && !writing ? (
             <>
               <div className="wallet" aria-label="모은 별">
                 <img src="/art/star.webp" alt="별" />
@@ -119,13 +324,13 @@ export default function Page() {
               <button
                 className="guide"
                 aria-label="음성 안내"
-                onClick={() => void speak("ready")}
+                onClick={() => void speak("greet")}
               >
                 <Volume2 />
               </button>
             </>
           ) : (
-            <button className="exit" onClick={() => begin(-1)}>
+            <button className="exit" onClick={home}>
               <House size={20} />
               모험 홈
             </button>
@@ -135,14 +340,14 @@ export default function Page() {
       {problem && (
         <p role="alert">이 브라우저에서는 진도를 저장할 수 없어요.</p>
       )}
-      {active === -1 ? (
+      {active === -1 && !writing ? (
         <div className="dashboard">
           <section className="hero">
             <img
               fetchPriority="high"
               className="hero-art"
-              src="/art/cover.webp"
-              alt="반짝이는 알에 숨은 아기 용과 탐험대"
+              src="/art/mystery.webp"
+              alt="알에서 튀어나온 공과 고양이를 만난 탐험대"
             />
             <div className="hero-text">
               <span className="day">
@@ -150,12 +355,12 @@ export default function Page() {
                 {complete ? "모험 완료" : "오늘의 모험"}
               </span>
               <h1>
-                알 속에서
+                누구의
                 <br />
-                <em>누가 말했지?</em>
+                <em>공일까?</em>
               </h1>
               <div className="vocab">
-                Hello! <i /> Bye!
+                Aa Bb Cc <i /> 단어 6개 <i /> 자기소개
               </div>
               <button
                 disabled={!ready}
@@ -164,8 +369,8 @@ export default function Page() {
               >
                 <Play fill="currentColor" />
                 {complete
-                  ? "다시 보기"
-                  : count || current
+                  ? "첫 장면 다시 보기"
+                  : count || current || progress.step
                     ? "이어서 모험하기"
                     : "모험 시작"}
               </button>
@@ -174,6 +379,15 @@ export default function Page() {
               <img className="pet" src="/art/momo.webp" alt="친구가 된 모모" />
             )}
           </section>
+          {complete && <ResultCard record={progress} />}
+          <a href="#writing" className="write-link" aria-label="알파벳 쓰기">
+            <img src="/art/writing.webp" alt="" />
+            <div>
+              <strong>알파벳 쓰기</strong>
+              <span>오늘은 A a · B b · C c</span>
+            </div>
+            <ChevronRight />
+          </a>
           <div className="section-title">
             <h2>{complete ? "다시 즐기는 모험" : "오늘의 미션"}</h2>
             <div className="meter">
@@ -190,15 +404,13 @@ export default function Page() {
                   key={k}
                   aria-label={k < 0 ? "앞 미션" : "뒤 미션"}
                   onClick={() =>
-                    document
-                      .getElementById("cards")
-                      ?.scrollBy({
-                        left:
-                          k *
-                          document.getElementById("cards")!.clientWidth *
-                          0.94,
-                        behavior: "smooth",
-                      })
+                    document.getElementById("cards")?.scrollBy({
+                      left:
+                        k *
+                        document.getElementById("cards")!.clientWidth *
+                        0.94,
+                      behavior: "smooth",
+                    })
                   }
                 >
                   {k === 1 ? <ChevronRight /> : <ChevronLeft />}
@@ -208,8 +420,8 @@ export default function Page() {
           </div>
           <div className="cards" id="cards">
             {titles.map((title, i) => {
-              const checked = progress.finished.includes(i),
-                locked = i === 7 && count < 7;
+              const checked = i < count,
+                locked = i > count;
               return (
                 <button
                   key={title}
@@ -257,10 +469,12 @@ export default function Page() {
             </p>
           ) : (
             <p className="notice">
-              미션 7개를 마치면 신비한 알을 깨울 수 있어!
+              약 15분 · 글자 세 쌍을 쓰고 잠깐 쉬어도 돼!
             </p>
           )}
         </div>
+      ) : writing ? (
+        <Writing exit={home} />
       ) : (
         <div className="adventure" key={active}>
           <div className="track">
@@ -270,31 +484,25 @@ export default function Page() {
               {titles.map((v, i) => (
                 <i
                   key={v}
-                  className={
-                    i === active
-                      ? "here"
-                      : progress.finished.includes(i)
-                        ? "ok"
-                        : ""
-                  }
+                  className={i === active ? "here" : i < count ? "ok" : ""}
                 />
               ))}
             </div>
           </div>
-          {active === 0 || active === 4 || active === 5 ? (
-            <Movie
-              mode={active === 0 ? "lesson" : active === 4 ? "song" : "film"}
-              done={done}
-            />
-          ) : active === 1 || active === 6 ? (
-            <Quiz review={active === 6} done={done} />
-          ) : active === 2 ? (
-            <Speak done={done} />
-          ) : active === 3 ? (
-            <Surf done={done} />
-          ) : (
-            <Gift done={done} received={complete} />
-          )}
+          <div
+            key={
+              pos.step +
+              "-" +
+              pos.queue.length +
+              "-" +
+              pos.queue[0]?.voice +
+              "-" +
+              pos.answers.filter((a) => a.retried).length
+            }
+            className="activity"
+          >
+            {activity()}
+          </div>
         </div>
       )}
     </main>

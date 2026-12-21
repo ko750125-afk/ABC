@@ -1,5 +1,8 @@
 import voicePack from "./voice.json";
-import lines from "./lines.json";
+import { scenes, type Scene } from "./course";
+import day from "./day-lines.json";
+import legacy from "./lines.json";
+const lines = { ...legacy, ...day };
 export type Key = keyof typeof lines;
 export type Cue = {
   id: Key | "wait" | "hide" | "reveal";
@@ -16,7 +19,7 @@ export type Shot = {
   total: number;
   open: number;
 };
-export type Mode = "lesson" | "song" | "film";
+export type Mode = Scene | "coach" | "lesson" | "song" | "film";
 export const lesson: (Key | number)[] = [
   "start",
   "pop",
@@ -92,7 +95,11 @@ export function unlock() {
 }
 export function decode(k: Key) {
   if (!buffers.has(k)) {
-    const promise = fetch(voicePack.folder + k + "." + voicePack.ext)
+    const promise = fetch(
+      Object.hasOwn(day, k)
+        ? "/day01/" + k + ".wav"
+        : voicePack.folder + k + "." + voicePack.ext,
+    )
       .then((r) => r.arrayBuffer())
       .then((b) => ctx.decodeAudioData(b))
       .catch((err) => {
@@ -119,8 +126,17 @@ function envelope(buffer: AudioBuffer) {
     Math.min(1, Math.max(0, (v / reference - 0.043) * 1.13)),
   );
 }
-export async function timeline(mode: Mode) {
-  const list = mode === "lesson" ? lesson : mode === "film" ? film : song;
+export async function timeline(mode: Mode, clips: Key[] = []) {
+  const list =
+    mode === "lesson"
+      ? lesson
+      : mode === "film"
+        ? film
+        : mode === "song"
+          ? song
+          : mode === "coach"
+            ? clips
+            : scenes[mode];
   const tracks = await Promise.all(
     list.map((k) =>
       typeof k === "number" || k === "hide" || k === "reveal"
@@ -204,8 +220,8 @@ export async function speak(...keys: Key[]) {
     active = undefined;
   }
 }
-export function playMovie(cues: Cue[], mode: Mode, offset: number) {
-  const start = ctx.currentTime + 0.045 - offset,
+export function playMovie(cues: Cue[], mode: Mode, offset: number, rate = 1) {
+  const start = ctx.currentTime + 0.045 - offset / rate,
     bus = ctx.createGain();
   bus.connect(ctx.destination);
   const last = cues[cues.length - 1],
@@ -215,9 +231,10 @@ export function playMovie(cues: Cue[], mode: Mode, offset: number) {
     if (c.voice && c.time + c.voice.duration > offset) {
       const source = ctx.createBufferSource();
       source.buffer = c.voice;
+      source.playbackRate.value = rate;
       source.connect(bus);
       source.start(
-        start + Math.max(offset, c.time),
+        start + Math.max(offset, c.time) / rate,
         Math.max(0, offset - c.time),
       );
     }
@@ -243,7 +260,7 @@ export function playMovie(cues: Cue[], mode: Mode, offset: number) {
     523, 659, 784, 659, 880, 784, 659, 587, 523, 659, 784, 988, 880, 784, 587,
     523,
   ];
-  for (let i = 0; origin + i * beat < total; i++) {
+  for (let i = 0; mode !== "coach" && origin + i * beat < total; i++) {
     const t = origin + i * beat;
     if (t < offset) continue;
     const at = start + t,
@@ -261,7 +278,7 @@ export function playMovie(cues: Cue[], mode: Mode, offset: number) {
   return {
     stop: () => bus.disconnect(),
     frame(): Shot {
-      const time = Math.max(offset, ctx.currentTime - start);
+      const time = Math.max(offset, (ctx.currentTime - start) * rate);
       let index = cues.findIndex((c) => c.time + c.duration > time);
       if (index === -1) index = cues.length - 1;
       const cue = cues[index],

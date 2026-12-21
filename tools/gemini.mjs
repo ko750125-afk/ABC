@@ -85,13 +85,13 @@ export function payload(id) {
 }
 const keyOf = (data) =>
   createHash("sha256").update(JSON.stringify(data)).digest("hex").slice(0, 16);
-export function checkWav(buf) {
+export function checkWav(buf, maxSeconds = 20) {
   const invalid = () => {
     throw Error("24kHz 단일 채널 PCM WAV가 비어 있거나 손상됨");
   };
   if (
     buf.length < 44 ||
-    buf.length > 960000 ||
+    buf.length > 48000 * maxSeconds + 8192 ||
     buf.toString("ascii", 0, 4) !== "RIFF" ||
     buf.toString("ascii", 8, 12) !== "WAVE" ||
     buf.readUInt32LE(4) + 8 !== buf.length

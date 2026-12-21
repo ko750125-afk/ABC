@@ -1,6 +1,18 @@
 import { dialogue, type Mode, type Shot } from "./audio";
+import { articulation } from "./visemes";
 type Atlas = Record<string, HTMLImageElement>;
 const ids = [
+  "apple",
+  "ant",
+  "banana",
+  "ball",
+  "cat",
+  "car",
+  "mic",
+  "bag",
+  "writing",
+  "momo",
+  "ocean",
   "jungle",
   "beach",
   "concert",
@@ -13,7 +25,14 @@ const ids = [
     ),
   ),
 ];
-export async function atlas() {
+let cached: Promise<Atlas> | undefined;
+export function atlas() {
+  return (cached ??= loadArt().catch((e) => {
+    cached = undefined;
+    throw e;
+  }));
+}
+async function loadArt() {
   const images: Atlas = {};
   await Promise.all(
     ids.map(async (id) => {
@@ -52,8 +71,14 @@ export function draw(
   const lesson = !song && !film,
     english = lesson && voice === "c",
     bird = voice === "p" || voice === "b";
-  const beach = film || (!song && i >= 14);
-  const bg = art[song ? "concert" : beach ? "beach" : "jungle"];
+  const modern = !film && !song && mode !== "lesson";
+  const beach = modern
+    ? !["forest", "penA", "clearPath", "arrival"].includes(mode)
+    : film || (!song && i >= 14);
+  const bg =
+    art[
+      mode === "storm" ? "ocean" : song ? "concert" : beach ? "beach" : "jungle"
+    ];
   const zoom =
     1.05 + 0.035 * sin(t * 0.48) + (lesson && bird ? 0.22 * emphasis : 0);
   g.setTransform(canvas.width / 1200, 0, 0, canvas.height / 675, 0, 0);
@@ -78,14 +103,30 @@ export function draw(
       phase = t * 2.8 + (fox ? 1 : 3);
     const name = fox ? "lumi" : "coco",
       side = fox ? 1 : -1;
-    const nod = talking ? sin(8 * e) * emphasis : 0;
-    const asking = turn || id === "find" || id === "peek" || id === "what";
+    const nod = talking
+      ? sin(8 * e) * emphasis * (modern ? 0.35 + open : 1)
+      : 0;
+    const asking =
+      [
+        "askName",
+        "testName",
+        "teachName",
+        "mixup",
+        "walk",
+        "name",
+        "teachAsk",
+      ].includes(id) ||
+      turn ||
+      id === "find" ||
+      id === "peek" ||
+      id === "what";
     const lift = talking ? emphasis : 0;
-    const wave =
-      (!fox && talking && id !== "find") ||
-      id === "wave" ||
-      id === "part" ||
-      id === "with";
+    const wave = modern
+      ? !fox && ["greet", "hi", "see", "farewell", "wait"].includes(id)
+      : (!fox && talking && id !== "find") ||
+        id === "wave" ||
+        id === "part" ||
+        id === "with";
     const jump = dance
       ? pulse * 42
       : id === "pop" || id === "reveal"
@@ -160,6 +201,7 @@ export function draw(
               : open < 0.78
                 ? 2
                 : 3;
+    if (modern) pose = talking ? articulation(id, e, open) : 0;
     if (blink && (!talking || open < 0.25)) pose = 6;
     const w = fox ? 451 : 390,
       h = (w * art[name + "head0"].height) / art[name + "head0"].width;
@@ -171,6 +213,295 @@ export function draw(
       h,
     );
     g.restore();
+  }
+  if (modern) {
+    const speech = articulation(id, e, open);
+    function pip(x: number, y: number, w: number, angle = 0) {
+      g.save();
+      g.translate(x, y + sin(t * 7) * 10);
+      g.rotate(angle + 0.06 * sin(t * 6));
+      g.scale(w / 480, w / 480);
+      // Keep wings and chest fixed while the lower beak opens.
+      const gap =
+        bird && speech !== 0 ? 16 + 73 * (speech === 5 ? 0.24 : open) : 13;
+      g.drawImage(art.pip, -240, -225);
+      g.save();
+      g.beginPath();
+      g.ellipse(21, 17, 35, 55, 0, 0, PI * 2);
+      g.clip();
+      g.drawImage(art.pip, 228, 201, 69, 87, -12, -24, 69, gap);
+      g.drawImage(art.pip, 228, 288, 69, 47, -12, -24 + gap, 69, 140 - gap);
+      g.restore();
+      g.restore();
+    }
+    function kitten(x: number, y: number, w: number) {
+      g.save();
+      g.translate(x, y);
+      g.scale(w / 508, w / 508);
+      // The tuft pivots from the base, independently of the kitten.
+      g.save();
+      g.beginPath();
+      g.moveTo(72, 130);
+      g.lineTo(90, 22);
+      g.lineTo(138, -75);
+      g.lineTo(249, -75);
+      g.lineTo(249, 135);
+      g.closePath();
+      g.clip();
+      g.translate(116, 120);
+      g.rotate(0.105 * sin(t * 6));
+      g.drawImage(art.cat, -370, -374);
+      g.restore();
+      g.beginPath();
+      g.moveTo(-254, -254);
+      g.lineTo(254, -254);
+      g.lineTo(254, -75);
+      g.lineTo(138, -75);
+      g.lineTo(90, 22);
+      g.lineTo(72, 130);
+      g.lineTo(254, 130);
+      g.lineTo(254, 254);
+      g.lineTo(-254, 254);
+      g.closePath();
+      g.clip();
+      g.drawImage(art.cat, -254, -254);
+      g.restore();
+    }
+    function title(word: string, y: number, size = 88, hot = false) {
+      g.save();
+      g.textAlign = "center";
+      g.font = "1000 " + size + 'px "Nunito Variable",sans-serif';
+      g.lineJoin = "round";
+      g.lineWidth = 14;
+      g.strokeStyle = "#183274";
+      g.fillStyle = "#fff";
+      g.strokeText(word, 600, y);
+      g.fillText(word, 600, y);
+      if (hot) {
+        g.fillStyle = "#ffde42";
+        g.textAlign = "left";
+        g.fillText(word[0], 600 - g.measureText(word).width / 2, y);
+      }
+      g.restore();
+    }
+    const pop = (x: number) => sin(PI * Math.min(1, Math.max(0, x)));
+    const lift = voice === "c" ? emphasis : 0;
+    const bob = sin(t * 3) * 6;
+    if (mode === "coach") {
+      if (bird) pip(600, 344, 480 + 36 * emphasis);
+      else actor(voice === "l", 600, 510, voice === "l" ? 1.22 : 1.02);
+      return;
+    }
+    const one = [
+      "penA",
+      "clearPath",
+      "storm",
+      "homecoming",
+      "cliffhanger",
+    ].includes(mode);
+    if (mode !== "answer")
+      actor(true, one ? 263 : 221, 486 + 46 * lift, 0.93 - 0.12 * lift);
+    if (!one) {
+      const enter = mode === "arrival" ? ease((t - 4.7) / 1.14) : 1;
+      actor(
+        false,
+        1440 - 469 * enter - 26 * lift,
+        482 + 28 * sin(t * 14) * sin(PI * enter),
+        0.81 + 0.14 * lift,
+      );
+    }
+    if (mode === "arrival") {
+      const b = ease((t - 3.2) / 1.58),
+        hop = pop((t - 3.85) / 1.3);
+      sprite(
+        "ball",
+        574 + 209 * b,
+        492 - 354 * sin(PI * b) - 55 * hop,
+        151 + 42 * b,
+        t * 3 * (1 - b) + b * 11,
+      );
+      sprite(
+        "egg",
+        554 + 8 * sin(t * 22) * (1 - b),
+        524,
+        196,
+        0.15 * sin(t * 17) * (1 - b),
+      );
+      pip(819 + 112 * hop - 134 * b, 310 - 104 * hop + 32 * b, 205, 1.6 * hop);
+      if (id === "greet" || id === "hi")
+        title(id === "hi" ? "Hi!" : "Hello!", 140);
+    } else if (mode === "forest" || mode === "clearPath") {
+      const roll = mode === "clearPath" ? ease((e - 0.4) / 2) : 0;
+      const walk = mode === "clearPath" ? 1 : ease(t / 4);
+      const x = 420 + 184 * walk + 14 * sin(t * 5),
+        step = Math.abs(sin(t * 9)) * 10;
+      const reveal = mode === "clearPath" ? 1 : ease((t - 2.6) / 1.1);
+      sprite(
+        "ant",
+        x,
+        528 - step,
+        165 + reveal * 83 + (id === "ant" || id === "a2" ? 50 * emphasis : 0),
+        0.06 * sin(t * 10),
+      );
+      sprite(
+        "apple",
+        x + 820 * roll,
+        438 -
+          reveal * 123 +
+          200 * ease(roll * 4) -
+          step -
+          50 * Math.abs(sin(roll * PI * 3)),
+        347 - 70 * reveal + (id === "apple" || id === "a1" ? 45 * emphasis : 0),
+        sin(t * 6) * 0.09 + roll * 8,
+      );
+    } else if (mode === "penA") {
+      sprite("writing", 815, 340, 671, -0.03);
+    } else if (mode === "fruit" || mode === "lips") {
+      const run = id === "mixup" ? ease((e - 0.38) / 2) : 0;
+      const x = 475 + 284 * run,
+        jump = Math.abs(sin(t * 10)) * 62 * sin(PI * run);
+      sprite(
+        "ball",
+        488,
+        521 - 128 * Math.abs(sin(t * 3)) * Number(id === "b1" || id === "ball"),
+        219,
+        t * 0.55,
+      );
+      pip(x, 269 + 119 * run - jump, 230 + 43 * run, 0.21 * run);
+      const reach = id === "mixup" ? ease(e / 0.51) : 0;
+      sprite(
+        "banana",
+        733 + (x - 733) * reach,
+        492 -
+          125 * reach -
+          jump -
+          68 * Number(id === "b2" || id === "banana") * emphasis,
+        221,
+        -0.32 + 0.42 * sin(t * 4),
+      );
+    } else if (
+      mode === "road" ||
+      mode === "meetCat" ||
+      mode === "answer" ||
+      mode === "interview" ||
+      mode === "finalAsk"
+    ) {
+      const road = mode === "road",
+        knock = id === "knock";
+      const x = road ? -240 + 848 * ease(t / 2) : 597;
+      const peek = road ? ease((t - 6.9) / 0.65) : 1;
+      if (road || knock) {
+        g.save();
+        g.beginPath();
+        g.rect(0, 0, 1200, 517);
+        g.clip();
+        if (peek < 1) {
+          g.save();
+          g.translate(x + 104, 454);
+          g.rotate(0.2 * sin(5 * t));
+          g.drawImage(art.cat, 345, 177, 147, 190, -21, -111, 91, 118);
+          g.restore();
+        }
+        kitten(
+          x - 26,
+          644 - 317 * peek + bob - 35 * Number(knock) * Math.abs(sin(t * 9)),
+          257 + (id === "cat" ? 45 * emphasis : 0),
+        );
+        g.restore();
+        sprite(
+          "car",
+          x,
+          496 + bob,
+          509 + (id === "car" ? 40 * emphasis : 0),
+          0.04 * sin(t * 9) * Number(t < 2.4),
+        );
+      } else {
+        if (mode === "answer") {
+          kitten(368, 432 + bob, 397);
+          title("I’m Coco!", 138, 72);
+        } else pip(565, 364, bird ? 349 : 264);
+        if (mode !== "finalAsk")
+          sprite("mic", 763 - 77 * ease(e * 1.2), 520 + bob, 210, -0.41);
+      }
+    } else if (mode === "storm") {
+      const sweep = ease((t - 1) / 2.7);
+      sprite(
+        "bag",
+        505 + 840 * sweep,
+        433 - 190 * sin(PI * sweep),
+        312,
+        sweep * 6,
+      );
+      for (const [n, key] of ["ball", "apple", "car"].entries())
+        sprite(
+          key,
+          570 + (n - 1) * 172 * ease(sweep * 2),
+          355 - 189 * sin(PI * sweep) + 180 * sweep,
+          131,
+          sweep * 6 + n,
+        );
+      pip(937, 355 - 129 * pop((t - 2.65) / 1.6), 230);
+    } else if (mode === "homecoming") {
+      const come = ease(t / 3.9);
+      kitten(
+        1012 - 200 * come,
+        413 - 67 * Math.abs(sin(t * 5)),
+        300 + 132 * come,
+      );
+      sprite(
+        "ball",
+        475 + 175 * ease(t / 1.6),
+        515 - 237 * pop(t / 1.6),
+        184,
+        7 * ease(t / 1.6),
+      );
+    } else if (mode === "goodbye") {
+      pip(605, 267, bird ? 302 : 196, 0.18 * sin(t * 7));
+      sprite(
+        "egg",
+        600,
+        523,
+        230,
+        0.21 * sin(t * 17) * Number(id === "tapEgg"),
+      );
+      if (id === "farewell" || id === "see")
+        title(id === "see" ? "See you!" : "Bye!", 109, 83);
+    } else if (mode === "cliffhanger") {
+      sprite("momo", 924, 393 + bob, 412, 0.06 * sin(t * 5));
+      title("c a _", 226 + 23 * sin(t * 3), 139, true);
+    }
+    if (["forest", "lips", "road"].includes(mode)) {
+      const word = ["apple", "ant", "ball", "banana", "car", "cat"].includes(
+        id,
+      );
+      const onset: Record<string, number> = {
+        apple: 0.23,
+        ant: 0.12,
+        ball: 0.12,
+        banana: 0.13,
+        car: 0.29,
+        cat: 0.24,
+      };
+      if (word)
+        title(
+          id,
+          117,
+          85 + 18 * pop((e - onset[id] + 0.08) / 0.34),
+          e >= onset[id] - 0.07 && e < onset[id] + 0.24,
+        );
+      else if (
+        id.startsWith("letter") ||
+        id.startsWith("sound") ||
+        id === "pair"
+      )
+        title(
+          mode === "forest" ? "A a" : mode === "road" ? "C c" : "B b",
+          129,
+          114 + 12 * open,
+        );
+    }
+    if (turn) title(String(Math.max(1, Math.ceil(duration - e))), 118, 99);
+    return;
   }
   if (song) {
     actor(true, 300, 485, 0.96);

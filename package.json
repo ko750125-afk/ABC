@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "ABC 아일랜드 첫 영어 모험",
   "scripts": {
-    "test": "node --experimental-strip-types --test tools/progress.test.mjs tools/gemini.test.mjs",
+    "test": "node --experimental-strip-types --test tools/progress.test.mjs tools/gemini.test.mjs tools/day.test.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "python -m http.server 4317 --bind 127.0.0.1 --directory out",

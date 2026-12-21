@@ -1,6 +1,6 @@
 # ABC 아일랜드
 
-영어를 처음 만나는 아이를 위한 DAY 01 「알 속에서 누가 말했지?」. 만날 때 쓰는 Hello!와 작별할 때 쓰는 Bye!를 듣고 말하는 하루치 로컬 체험판이다.
+영어를 처음 만나는 초등학생을 위한 DAY 01 「누구의 공일까?」. 고양이에게 공을 돌려주는 이야기 안에서 알파벳, 단어 여섯 개와 자기소개를 연습한다. Next.js App Router, TypeScript, Canvas와 Web Audio를 사용한 로컬 정적 앱이다.
 
 ## 실행
 
@@ -25,39 +25,39 @@ npm start
 
 ## 첫날 진행
 
-1. 모험 시작을 눌러 수업을 연다. 위쪽 홈에서 돌아오면 활동 단위로 이어진다. 영화 안에서는 이전·다음 대사, 일시정지, 처음부터, 자막을 지원한다.
-2. 두 그림 중 들은 장면을 선택하고, 보통·느린 발음과 자기 목소리를 비교한다. 녹음은 5초 이내이며 화면을 나가거나 단어를 바꾸면 삭제된다. 발음 점수는 산출하지 않는다.
-3. 서핑과 복습에서 스피커 영역은 선택지 소리만 들려주며 영어 글자 영역은 답을 제출한다. 리듬 파티는 창작 반주에 맞춘 콜 앤드 리스폰스 챈트다.
-4. 일곱 미션을 마치면 알을 세 번 눌러 모모를 만나고 완료한다. 같은 기기에서 새로 고침해도 기록이 남는다. 새 진도는 DAY 01 하나다. 일자가 바뀌면 다음 이야기가 준비 중이라는 안내를 표시한다.
+- 알에서 공이 튀어나오면 코코와 Hello! 또는 Hi!로 인사한다. 장면마다 자막, 이전·다음 대사, 일시정지와 처음부터 보기를 지원한다.
+- Aa로 apple과 ant, Bb로 ball과 banana, Cc로 car와 cat을 만난다. 글자 이름과 단어의 첫소리를 듣고 대소문자를 직접 쓴다. 짝 찾기 여섯 문제 뒤에 쉴 수 있다.
+- 이름을 묻고 답한다. 5초 동안 말하고 녹음한 경우 자기 목소리와 코코의 발음을 비교한다. 녹음은 기기에서만 잠시 쓰고 화면을 벗어날 때 해제한다.
+- 파도에서 세 물건을 구하고, 다른 그림을 보고 apple, ball, cat을 먼저 말한다. 말하기 기록은 아이가 직접 고른다.
+- 그림 듣기 6문제, 대소문자 3문제, 첫소리 3문제 후 혼자 이름을 말한다. 선택 문제는 첫 시도를 기록하고 틀린 항목을 다시 낸다.
+- 작별 인사 후 알을 세 번 두드린다. 다음 이야기 예고까지 마치면 별 5개와 보호자 기록이 보인다. 한 번 마친 미션을 다시 해도 기존 결과와 보상을 유지한다.
 
-## 구성
+브라우저 저장소의 abc.island.day01.v2에 활동 단위로 기록한다. 쓰기 도중 종료하면 해당 두 글자의 시작으로 돌아간다. 별도 쓰기 코너와 구버전 진도를 분리했다. 15분은 설계 목표이며 아이가 답하고 쓰는 시간에 따라 달라진다. DAY 02는 예고만 제공한다.
 
-- src/app에는 화면, 레이아웃과 반응형 CSS가 있다. Next.js App Router와 TypeScript, Tailwind CSS를 사용한다.
-- src/components에는 수업 플레이어, 녹음, 문제, 서핑, 보상이 있다.
-- src/lib/audio.ts는 음원과 반주를 예약한다. stage.ts는 같은 시계로 캐릭터의 신체, 입, 눈, 제스처와 장면을 그린다. progress.ts는 localStorage에 미션 번호, 완료 목록, 최초 완료일을 보관한다.
-- concepts에는 최초 콘셉트와 내장 이미지 생성 도구로 만든 추가 원화, 프롬프트가 있다. public/art와 public/audio에는 앱이 읽는 WebP와 MP3를 넣었다.
-- tools/pack.mjs는 원화 시트에서 질감과 표정별 스프라이트를 만든다. 재생성은 npm run art로 한다.
-- src/lib/lines.json이 화면과 Gemini 음성 생성에 함께 쓰이는 대본이다. src/lib/voice.json에서 활성 음성 세트를 지정한다. 최초 로컬 시연용 MP3는 Edge TTS로 제작했으며 상용 배포 권리를 확인하지 않았다.
+## 파일과 음성
 
-## Gemini 음성 제작
-
-[Google의 공식 TTS 안내](https://ai.google.dev/gemini-api/docs/speech-generation)에 따라 Gemini 3.8 Flash TTS의 v1beta Interactions REST API를 제작 도구에서만 호출한다. 서비스 계정별 [사용료](https://aistudio.google.com/docs/pricing#gemini-3.8-flash-tts)를 먼저 확인한다. 단순 재생이나 녹음, 앱 빌드로는 API를 호출하지 않는다.
-
-1. [Google AI Studio](https://aistudio.google.com/api-keys)에서 발급한 키를 프로젝트 루트의 .env.local에 GEMINI_API_KEY 값으로 저장한다. 파일이 없으면 .env.example을 복사한다. 클라이언트용 환경 변수로 지정하지 않는다.
-2. `npm run voices -- plan`은 네트워크 호출 없이 대사 수를 보여준다.
-3. `npm run voices -- sample`은 대본의 start, pop, hello만 생성한다. output/gemini/sample.html에서 세 캐릭터의 발음과 연기를 비교한다.
-4. `npm run voices -- all`은 샘플을 재사용하고 필요할 때 최대 45개를 순차 생성한다. sample과 all에서만 Google에 대본과 연기 지시가 전달된다. 중단 시 같은 명령으로 누락분을 이어 만든다. 자동 재시도는 하지 않는다. 대사별 지시는 tools/gemini.mjs에 있다.
-5. output/gemini/all.html에서 원문 일치, 발음, 속도, 연기를 직접 확인한다. 자동 검사는 WAV 규격과 무음, 길이, 파일 누락을 점검한다. 의미나 발음의 정확성을 보장하지 않는다.
-6. `npm run voices -- activate`는 모든 파일을 검사하고 별도 폴더에 복사한 다음 활성 음성 세트 설정을 교체한다. `npm run build` 후 브라우저를 새로 고친다. 이전 MP3는 보존된다. 음성 파일별로 재생 길이와 입 모양을 다시 계산한다. 영상을 새로 받으려면 재녹화한다.
+- src/lib/course.ts에 수업 순서와 평가 구성이, src/lib/day-lines.json에 음성·자막 공통 대본이 있다. src/app/page.tsx가 미션과 기록을 연결한다.
+- src/components/movie.tsx, practice.tsx, writing.tsx에서 각각 영화, 선택과 말하기, 필기를 처리한다. src/lib/audio.ts의 재생 시각과 파형, visemes.ts의 입술 모양을 stage.ts에서 함께 사용한다.
+- concepts/rig/day01.md와 day*.png에 이번 원화와 프롬프트가 있다. node tools/day-art.mjs로 public/art 아래 장면, 소품, 말하기용 new- 그림과 평가용 quiz- 그림을 만든다.
+- 앱에서는 public/day01의 Gemini 음원 59개를 사용한다. 일반 재생과 빌드에는 키가 필요 없다. 기존 체험판용 tools/gemini.mjs의 activate 작업은 구버전용이다.
+- 제작용으로만 .env.local의 GEMINI_API_KEY를 사용한다. node --env-file=.env.local tools/day-voices.mjs 명령은 저장된 원본이 없으면 Gemini 요청을 보내므로 비용과 사용 한도를 먼저 확인한다. 대사는 캐릭터별 한 묶음이다. 기존 묶음은 output/gemini/day01-new에서 재사용한다.
+- python tools/day-pack.py 실행에는 NumPy와 원본 WAV 세 개가 필요하다. 분할 시각과 입 모양은 현재 녹음 기준이다. 재합성할 경우 문장 경계와 입 모양 타이밍을 다시 들어 보고 조정한다.
 
 ## 브라우저 검증
 
-Chrome 설치와 정적 서버 실행 후 다음을 사용한다. 녹음 테스트는 브라우저의 가상 오디오 장치로 수행한다.
+Chrome과 4317 정적 서버가 실행 중일 때 사용한다. 가상 마이크와 터치 에뮬레이션을 사용한다. --fast는 긴 영화에서 다음 대사 버튼을 이용한다.
 
 ```powershell
-node tools/smoke.mjs
-node tools/flow.mjs
-node tools/capture.mjs
+node tools/day-qa.mjs
+node tools/day-qa.mjs --mobile
+node --experimental-strip-types tools/day-exam.mjs
+node --experimental-strip-types tools/day-exam.mjs --mobile
+node tools/day-capture.mjs
+node tools/writing-preview.mjs
 ```
 
-앞의 두 명령은 output/playwright에 화면을 저장한다. 마지막 명령은 첫 수업의 캔버스와 앱 음성을 output/lesson.webm에 실시간으로 녹화한다. UI와 별도 자막 영역은 녹화되지 않는다. 체험판 검토 이후 실제 아동 관찰과 원어민 검수, 실기기 테스트를 거쳐 추가 일차와 개방 규칙을 확장할 예정이다.
+화면은 output/playwright에, 첫 장면 영상은 output/day-01-opening.webm에 저장한다. 영상에는 캔버스와 소리가 들어가며 하단 자막과 조작 영역은 웹 화면에서 확인한다.
+
+## 알파벳 쓰기
+
+홈의 알파벳 쓰기 또는 [쓰기 코너](http://127.0.0.1:4317/#writing)에서 시작한다. 오늘 쓰기는 Aa Bb Cc를 1회씩 연습하고 대소문자 짝을 고른다. 자유 연습은 대소문자 52자를 제공한다. 설정과 진도는 이 브라우저의 abc.handwriting.v1에 저장하며 필기 원본은 남기지 않는다. A·B·C는 Gemini, 나머지 자유 연습용 글자는 기존 Zira 음성이다. 쓰기판은 300 단위 기준 대문자 34, 소문자 27 두께로 그리고 파란 색연필 질감을 적용한다. 손글씨 안내 경로와 판정은 src/lib/letters.ts에 있다. Chrome과 로컬 서버를 실행한 상태에서 node tools/writing-desktop.mjs와 node tools/writing-mobile.mjs로 브라우저 검사를 실행할 수 있다.
