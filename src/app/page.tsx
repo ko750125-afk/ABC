@@ -9,6 +9,7 @@ import {
   LockKeyhole,
   Volume2,
 } from "lucide-react";
+import { Day05 } from "@/components/day05";
 import { Day04 } from "@/components/day04";
 import { Day03 } from "@/components/day03";
 import { Day02 } from "@/components/day02";
@@ -136,6 +137,9 @@ function Egg({ done }: { done: () => void }) {
   );
 }
 export default function Page() {
+  const [day5, setDay5] = useState(false);
+  const [day4Done, setDay4Done] = useState(false), [day4When, setDay4When] = useState("");
+  function readDay4() { try { const p = JSON.parse(localStorage.getItem("abc.island.day04.v1") || "null"); setDay4Done(!!p?.done || p?.index >= 28); setDay4When(p?.completedAt || ""); } catch {} }
   const [day4, setDay4] = useState(false);
   const [day3Done, setDay3Done] = useState(false),
     [day3When, setDay3When] = useState("");
@@ -178,6 +182,7 @@ export default function Page() {
     const id = requestAnimationFrame(() => {
       readDay2();
       readDay3();
+      readDay4();
       const p = readDay();
       update(p);
       setPos(p);
@@ -332,7 +337,8 @@ export default function Page() {
       />
     );
   }
-  if (day4) return <Day04 exit={() => setDay4(false)} />;
+  if (day5) return <Day05 exit={() => setDay5(false)} />;
+  if (day4) return <Day04 exit={() => { setDay4(false); readDay4(); }} />;
   if (day3)
     return (
       <Day03
@@ -488,6 +494,13 @@ export default function Page() {
                     : "I i · N n · 곤충 탐정 놀이"}
                 </span>
               </div>
+              <ChevronRight />
+            </button>
+          )}
+          {day4Done && (
+            <button className="write-link" disabled={day4When !== "" && day4When === day} onClick={() => { unlock(); setDay5(true); }}>
+              <img src="/art/d5-dog.webp" alt="" />
+              <div><strong>DAY 05 · 섬의 동물원</strong><span>{day4When === day ? "내일 새로운 모험이 열려요" : "D d · O o · 동물 친구들을 만나자"}</span></div>
               <ChevronRight />
             </button>
           )}

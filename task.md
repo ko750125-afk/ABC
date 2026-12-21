@@ -48,3 +48,10 @@
 - [x] Gemini 대사, 글자 이름과 발음 분할·검증
 - [x] Ii·Nn 쓰기, ink·insect·net·nest, 질문과 답, pan→pin 읽기
 - [x] 모바일·데스크톱 전체 검증과 배포
+
+## DAY 05 섬의 동물원
+- [x] Google Flow 학습·복습 그림과 움직이는 소품 제작
+- [x] Gemini 세 캐릭터 음성과 글자 이름 검증
+- [x] Dd·Oo 쓰기, 네 동물 단어, 좋아하는 동물 말하기와 mat·sit·pot 읽기
+- [x] 일일 개방·이어하기·모바일과 데스크톱 검증
+- [ ] GitHub 푸시와 Vercel 배포 확인

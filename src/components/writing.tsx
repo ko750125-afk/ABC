@@ -107,7 +107,9 @@ export function Writing({ exit, pair }: { exit: () => void; pair?: string }) {
   function name(c: string) {
     audio.current?.pause();
     const a = new Audio(
-      /[in]/i.test(c) && pair
+      /[do]/i.test(c) && pair
+        ? "/day05/d5" + c.toUpperCase() + ".wav"
+        : /[in]/i.test(c) && pair
         ? "/day04/d4" + c.toUpperCase() + ".wav"
         : /[sp]/i.test(c) && pair
           ? "/day03/d3" + c.toUpperCase() + ".wav"

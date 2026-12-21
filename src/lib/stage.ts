@@ -2,6 +2,7 @@ import { dialogue, type Mode, type Shot } from "./audio";
 import { articulation } from "./visemes";
 type Atlas = Record<string, HTMLImageElement>;
 const ids = [
+  "d5-sprite-dog", "d5-sprite-duck", "d5-sprite-ox", "d5-sprite-octopus",
   "d4-sprite-ink",
   "d4-sprite-insect",
   "d4-sprite-net",
@@ -334,7 +335,11 @@ export function draw(
       return;
     }
     if (mode === "day02") {
-      const name = ["d4ink", "d4inkIntro", "d4Iteach"].includes(id)
+      const name = ["d5dog", "d5puppy", "d5Dintro"].includes(id) ? "d5-sprite-dog"
+        : ["d5duck"].includes(id) ? "d5-sprite-duck"
+        : ["d5ox", "d5Ointro"].includes(id) ? "d5-sprite-ox"
+        : ["d5octopus"].includes(id) ? "d5-sprite-octopus"
+        : ["d4ink", "d4inkIntro", "d4Iteach"].includes(id)
         ? "d4-sprite-ink"
         : ["d4insect", "d4look"].includes(id)
           ? "d4-sprite-insect"
@@ -441,14 +446,15 @@ export function draw(
           "d4guess",
           "d4yesP",
           "d4noP",
-          "d4byeP",
+          "d4byeP", "d5look", "d5puppy", "d5wow", "d5byeP",
         ].includes(id)
       )
         pip(610, 235 - 45 * jump, 230 + open * 30, 0.15 * sin(t * 7));
-      if (["d4I", "d4N", "d4ink", "d4insect", "d4net", "d4nest"].includes(id))
+      if (["d5D", "d5O", "d5dog", "d5duck", "d5ox", "d5octopus", "d4I", "d4N", "d4ink", "d4insect", "d4net", "d4nest"].includes(id))
         title(
           (
             {
+              d5D: "D d", d5O: "O o", d5dog: "dog", d5duck: "duck", d5ox: "ox", d5octopus: "octopus",
               d4I: "I i",
               d4N: "N n",
               d4ink: "ink",
