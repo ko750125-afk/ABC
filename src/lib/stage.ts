@@ -2,6 +2,14 @@ import { dialogue, type Mode, type Shot } from "./audio";
 import { articulation } from "./visemes";
 type Atlas = Record<string, HTMLImageElement>;
 const ids = [
+  "d3-sprite-sun",
+  "d3-sprite-sock",
+  "d3-sprite-pig",
+  "d3-sprite-pan",
+  "d3-sun",
+  "d3-sock",
+  "d3-pig",
+  "d3-pan",
   "d2-sprite-tiger",
   "d2-sprite-tent",
   "d2-sprite-map",
@@ -120,6 +128,10 @@ export function draw(
         "d2look",
         "d2change",
         "d2read",
+        "d3find",
+        "d3read",
+        "d3say",
+        "d3pigIntro",
         "askName",
         "testName",
         "teachName",
@@ -144,6 +156,8 @@ export function draw(
           "d2pip",
           "d2bye",
           "d2see",
+          "d3hello",
+          "d3bye",
         ].includes(id)
       : (!fox && talking && id !== "find") ||
         id === "wave" ||
@@ -315,36 +329,67 @@ export function draw(
       return;
     }
     if (mode === "day02") {
-      const name =
-        id.startsWith("d2tiger") || id === "d2find"
-          ? "d2-sprite-tiger"
-          : id === "d2tent" || id === "d2look" || id === "d2teachT"
-            ? "d2-sprite-tent"
-            : id === "d2map" || id === "d2end"
-              ? "d2-sprite-map"
-              : id === "d2mat" || id === "d2teachM"
-                ? "d2-sprite-mat"
-                : id === "d2cat" ||
-                    ["blendK", "blendA", "blendT", "blendCat"].includes(id) ||
-                    id === "d2catword"
-                  ? "cat"
-                  : ["blendM", "blendA2", "blendT2", "blendMat"].includes(id) ||
-                      id === "d2matword"
-                    ? "d2-sprite-mat"
-                    : "momo";
+      const name = ["d3sun", "d3seeSun"].includes(id)
+        ? "d3-sprite-sun"
+        : ["d3sock", "d3find", "d3teachS"].includes(id)
+          ? "d3-sprite-sock"
+          : ["d3pig", "d3oh", "d3seePig", "d3pigIntro", "d3say"].includes(id)
+            ? "d3-sprite-pig"
+            : ["d3pan", "d3teachP"].includes(id)
+              ? "d3-sprite-pan"
+              : ["d3map", "d3read", "d3start", "d3finish"].includes(id)
+                ? "d2-sprite-map"
+                : id.startsWith("d2tiger") || id === "d2find"
+                  ? "d2-sprite-tiger"
+                  : id === "d2tent" || id === "d2look" || id === "d2teachT"
+                    ? "d2-sprite-tent"
+                    : id === "d2map" || id === "d2end"
+                      ? "d2-sprite-map"
+                      : id === "d2mat" || id === "d2teachM"
+                        ? "d2-sprite-mat"
+                        : id === "d2cat" ||
+                            ["blendK", "blendA", "blendT", "blendCat"].includes(
+                              id,
+                            ) ||
+                            id === "d2catword"
+                          ? "cat"
+                          : [
+                                "blendM",
+                                "blendA2",
+                                "blendT2",
+                                "blendMat",
+                              ].includes(id) || id === "d2matword"
+                            ? "d2-sprite-mat"
+                            : "momo";
       const enter = ease(e / 0.7),
         jump = sin(PI * Math.min(1, Math.max(0, e / 1.1)));
       actor(true, 220, 480, 0.86);
       actor(false, 975, 480, 0.81);
-      sprite(
-        name,
-        600,
-        404 - 45 * jump + 8 * sin(t * 3),
-        300 + 70 * enter + 24 * open,
-        0.035 * sin(t * 4),
-      );
-      if (["d2pip", "d2find", "d2bye"].includes(id))
+      if (id !== "d3pigIntro")
+        sprite(
+          name,
+          600,
+          404 - 45 * jump + 8 * sin(t * 3),
+          300 + 70 * enter + 24 * open,
+          0.035 * sin(t * 4),
+        );
+      if (["d2pip", "d2find", "d2bye", "d3pip", "d3oh", "d3byeP"].includes(id))
         pip(610, 235 - 45 * jump, 230 + open * 30, 0.15 * sin(t * 7));
+      if (["d3S", "d3P", "d3sun", "d3sock", "d3pig", "d3pan"].includes(id))
+        title(
+          (
+            {
+              d3S: "S s",
+              d3P: "P p",
+              d3sun: "sun",
+              d3sock: "sock",
+              d3pig: "pig",
+              d3pan: "pan",
+            } as Record<string, string>
+          )[id],
+          110,
+          82,
+        );
       if (["d2T", "d2M", "d2catword", "d2matword"].includes(id))
         title(
           id === "d2T"

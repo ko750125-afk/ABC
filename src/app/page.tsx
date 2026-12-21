@@ -9,6 +9,7 @@ import {
   LockKeyhole,
   Volume2,
 } from "lucide-react";
+import { Day03 } from "@/components/day03";
 import { Day02 } from "@/components/day02";
 import { Writing } from "@/components/writing";
 import { Movie } from "@/components/movie";
@@ -134,6 +135,18 @@ function Egg({ done }: { done: () => void }) {
   );
 }
 export default function Page() {
+  const [day3, setDay3] = useState(false);
+  const [day2Done, setDay2Done] = useState(false);
+  const [day2When, setDay2When] = useState("");
+  function readDay2() {
+    try {
+      const p = JSON.parse(
+        localStorage.getItem("abc.island.day02.v1") || "null",
+      );
+      setDay2Done(p?.index >= (p?.version === 2 ? 27 : 25));
+      setDay2When(p?.completedAt || "");
+    } catch {}
+  }
   const [day2, setDay2] = useState(false);
   const [progress, update] = useState(fresh),
     [pos, setPos] = useState(fresh),
@@ -150,6 +163,7 @@ export default function Page() {
       window.scrollTo(0, 0);
     };
     const id = requestAnimationFrame(() => {
+      readDay2();
       const p = readDay();
       update(p);
       setPos(p);
@@ -304,7 +318,16 @@ export default function Page() {
       />
     );
   }
-  if (day2) return <Day02 exit={() => setDay2(false)} />;
+  if (day3) return <Day03 exit={() => setDay3(false)} />;
+  if (day2)
+    return (
+      <Day02
+        exit={() => {
+          setDay2(false);
+          readDay2();
+        }}
+      />
+    );
   return (
     <main className={active === -1 && !writing ? "home" : "lesson"}>
       <header>
@@ -398,6 +421,27 @@ export default function Page() {
                   {progress.date === day
                     ? "내일 새로운 모험이 열려요"
                     : "T t · M m · 호랑이와 보물 지도"}
+                </span>
+              </div>
+              <ChevronRight />
+            </button>
+          )}
+          {day2Done && (
+            <button
+              className="write-link"
+              disabled={day2When !== "" && day2When === day}
+              onClick={() => {
+                unlock();
+                setDay3(true);
+              }}
+            >
+              <img src="/art/d3-pig.webp" alt="" />
+              <div>
+                <strong>DAY 03 · 보물 지도</strong>
+                <span>
+                  {day2When === day
+                    ? "내일 새로운 모험이 열려요"
+                    : "S s · P p · 돼지를 찾아보자"}
                 </span>
               </div>
               <ChevronRight />

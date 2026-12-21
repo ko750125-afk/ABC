@@ -107,11 +107,13 @@ export function Writing({ exit, pair }: { exit: () => void; pair?: string }) {
   function name(c: string) {
     audio.current?.pause();
     const a = new Audio(
-      /[tm]/i.test(c) && pair
-        ? "/day02/d2" + c.toUpperCase() + ".wav"
-        : /[abc]/i.test(c)
-          ? "/day01/letter" + c.toUpperCase() + ".wav"
-          : "/letters/" + c.toUpperCase() + ".wav",
+      /[sp]/i.test(c) && pair
+        ? "/day03/d3" + c.toUpperCase() + ".wav"
+        : /[tm]/i.test(c) && pair
+          ? "/day02/d2" + c.toUpperCase() + ".wav"
+          : /[abc]/i.test(c)
+            ? "/day01/letter" + c.toUpperCase() + ".wav"
+            : "/letters/" + c.toUpperCase() + ".wav",
     );
     audio.current = a;
     void a.play().catch(() => {

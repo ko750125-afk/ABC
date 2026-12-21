@@ -4,6 +4,7 @@ import { Writing } from "./writing";
 import { Blend } from "./blend";
 import { Coach } from "./practice";
 import day02lines from "@/lib/day02-lines.json";
+import { localDay } from "@/lib/progress";
 import { unlock, effect } from "@/lib/audio";
 type Task =
   | { kind: "story"; voice: string; title: string; art?: string }
@@ -202,7 +203,12 @@ export function Day02({ exit }: { exit: () => void }) {
     try {
       localStorage.setItem(
         key,
-        JSON.stringify({ version: 2, index: n, record: v }),
+        JSON.stringify({
+          version: 2,
+          index: n,
+          record: v,
+          ...(n === seq.length - 1 ? { completedAt: localDay() } : {}),
+        }),
       );
     } catch {}
     window.scrollTo(0, 0);
