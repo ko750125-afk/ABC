@@ -54,4 +54,4 @@
 - [x] Gemini 세 캐릭터 음성과 글자 이름 검증
 - [x] Dd·Oo 쓰기, 네 동물 단어, 좋아하는 동물 말하기와 mat·sit·pot 읽기
 - [x] 일일 개방·이어하기·모바일과 데스크톱 검증
-- [ ] GitHub 푸시와 Vercel 배포 확인
+- [x] GitHub 푸시와 Vercel 배포 확인
