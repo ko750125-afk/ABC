@@ -2,6 +2,7 @@ import { dialogue, type Mode, type Shot } from "./audio";
 import { articulation } from "./visemes";
 type Atlas = Record<string, HTMLImageElement>;
 const ids = [
+  "d6-shop", "d7-path",
   "d5-sprite-dog", "d5-sprite-duck", "d5-sprite-ox", "d5-sprite-octopus",
   "d4-sprite-ink",
   "d4-sprite-insect",
@@ -99,7 +100,7 @@ export function draw(
     : film || (!song && i >= 14);
   const bg =
     art[
-      mode === "storm" ? "ocean" : song ? "concert" : beach ? "beach" : "jungle"
+      mode === "day02" && id.startsWith("d6") ? "d6-shop" : mode === "day02" && id.startsWith("d7") ? "d7-path" : mode === "storm" ? "ocean" : song ? "concert" : beach ? "beach" : "jungle"
     ];
   const zoom =
     1.05 + 0.035 * sin(t * 0.48) + (lesson && bird ? 0.22 * emphasis : 0);
@@ -138,6 +139,7 @@ export function draw(
         "d3read",
         "d3say",
         "d3pigIntro",
+        "d7question", "d6ball", "d6apple",
         "askName",
         "testName",
         "teachName",
@@ -163,7 +165,7 @@ export function draw(
           "d2bye",
           "d2see",
           "d3hello",
-          "d3bye",
+          "d3bye", "d6hello", "d6here", "d6thanks", "d7bye",
         ].includes(id)
       : (!fox && talking && id !== "find") ||
         id === "wave" ||
@@ -335,7 +337,12 @@ export function draw(
       return;
     }
     if (mode === "day02") {
-      const name = ["d5dog", "d5puppy", "d5Dintro"].includes(id) ? "d5-sprite-dog"
+      const name = ["d6ball", "d6ballP"].includes(id) ? "ball"
+        : id === "d6apple" ? "apple"
+        : id === "d6cat" ? "cat"
+        : id === "d6mat" ? "d2-sprite-mat"
+        : id === "d6map" ? "d2-sprite-map"
+        : ["d5dog", "d5puppy", "d5Dintro"].includes(id) ? "d5-sprite-dog"
         : ["d5duck"].includes(id) ? "d5-sprite-duck"
         : ["d5ox", "d5Ointro"].includes(id) ? "d5-sprite-ox"
         : ["d5octopus"].includes(id) ? "d5-sprite-octopus"
@@ -446,6 +453,7 @@ export function draw(
           "d4guess",
           "d4yesP",
           "d4noP",
+          "d6helloP", "d6ballP", "d6thanksP", "d7byeP",
           "d4byeP", "d5look", "d5puppy", "d5wow", "d5byeP",
         ].includes(id)
       )

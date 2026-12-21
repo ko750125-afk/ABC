@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Blend } from "./blend";
+import { localDay } from "@/lib/progress";
 import { Writing } from "./writing";
 
 import { Vowels } from "./vowels";
@@ -97,10 +98,10 @@ export function Day05({ exit }: { exit: () => void }) {
     setWon(false);
     setReplay(0);
     try {
-      localStorage.setItem(
-        key,
-        JSON.stringify({ version: 2, index: n, record: v }),
-      );
+      const old = JSON.parse(localStorage.getItem(key) || "null");
+      const done = !!old?.done || old?.index >= seq.length - 1;
+      const completedAt = old?.completedAt || (!done && n === seq.length - 1 ? localDay() : "");
+      localStorage.setItem(key, JSON.stringify({ version: 2, index: n, record: v, done: done || n === seq.length - 1, ...(completedAt ? { completedAt } : {}) }));
     } catch {}
     window.scrollTo(0, 0);
   }
@@ -108,7 +109,9 @@ export function Day05({ exit }: { exit: () => void }) {
     setIndex(0);
     setRecord([]);
     try {
-      localStorage.removeItem(key);
+      const old = JSON.parse(localStorage.getItem(key) || "null");
+      if (old?.done || old?.index >= seq.length - 1) localStorage.setItem(key, JSON.stringify({version:2,index:0,record:[],done:true,...(old.completedAt?{completedAt:old.completedAt}:{})}));
+      else localStorage.removeItem(key);
     } catch {}
   }
   const sound =

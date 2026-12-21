@@ -15,6 +15,7 @@ const items = {
     ["t", "blendT2"],
     ["mat", "blendMat"],
   ],
+  cap: [["c", "blendK"], ["a", "blendA"], ["p", "d5PhP"], ["cap", "d7cap"]],
   sit: [["s", "d5PhS"], ["i", "d4vI"], ["t", "blendT"], ["sit", "d5sit"]],
   pot: [["p", "d5PhP"], ["o", "d5PhO"], ["t", "blendT2"], ["pot", "d5pot"]],
 } as const;
@@ -22,7 +23,7 @@ export function Blend({
   word,
   done,
 }: {
-  word: "cat" | "mat" | "sit" | "pot";
+  word: "cat" | "mat" | "sit" | "pot" | "cap";
   done: () => void;
 }) {
   const data = items[word];

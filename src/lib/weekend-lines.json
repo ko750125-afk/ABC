@@ -1,0 +1,142 @@
+{
+  "d6hello": {
+    "who": "c",
+    "text": "Hello!"
+  },
+  "d6ball": {
+    "who": "c",
+    "text": "A ball, please."
+  },
+  "d6apple": {
+    "who": "c",
+    "text": "An apple, please."
+  },
+  "d6here": {
+    "who": "c",
+    "text": "Here you are."
+  },
+  "d6thanks": {
+    "who": "c",
+    "text": "Thank you!"
+  },
+  "d6welcome": {
+    "who": "c",
+    "text": "You're welcome!"
+  },
+  "d6cat": {
+    "who": "c",
+    "text": "Cat."
+  },
+  "d6mat": {
+    "who": "c",
+    "text": "Mat."
+  },
+  "d6map": {
+    "who": "c",
+    "text": "Map."
+  },
+  "d7question": {
+    "who": "c",
+    "text": "What's your name?"
+  },
+  "d7answer": {
+    "who": "c",
+    "text": "I'm Coco."
+  },
+  "d7bye": {
+    "who": "c",
+    "text": "See you!"
+  },
+  "d7cap": {
+    "who": "c",
+    "text": "Cap."
+  },
+  "d6helloP": {
+    "who": "b",
+    "text": "Hello!"
+  },
+  "d6ballP": {
+    "who": "b",
+    "text": "A ball, please."
+  },
+  "d6thanksP": {
+    "who": "b",
+    "text": "Thank you!"
+  },
+  "d7byeP": {
+    "who": "b",
+    "text": "Bye!"
+  },
+  "d6start": {
+    "who": "l",
+    "text": "오늘은 섬에 작은 가게를 열 거야! 친구들과 함께 가게 놀이를 해 보자."
+  },
+  "d6ask": {
+    "who": "l",
+    "text": "손님이 공을 부탁할 때 영어로 어떻게 말하는지 잘 들어 봐."
+  },
+  "d6give": {
+    "who": "l",
+    "text": "물건을 줄 때는 이렇게 말해. 손님이 뭐라고 대답하는지도 들어 보자."
+  },
+  "d6practice": {
+    "who": "l",
+    "text": "이번에는 네가 친구에게 공을 부탁해 볼래?"
+  },
+  "d6switch": {
+    "who": "l",
+    "text": "이번에는 네가 가게 주인이야! 친구가 부탁하는 물건을 골라 건네줘."
+  },
+  "d6customer": {
+    "who": "l",
+    "text": "이제 역할을 바꿔 보자. 네가 손님이 되어 원하는 물건을 부탁해 봐."
+  },
+  "d6read": {
+    "who": "l",
+    "text": "이번에는 그림 없이 도전! 들리는 소리와 같은 글자 카드를 찾아 줘."
+  },
+  "d6break": {
+    "who": "l",
+    "text": "잠깐 쉬었다가 글자 카드를 함께 찾아보자."
+  },
+  "d6end": {
+    "who": "l",
+    "text": "가게 놀이를 멋지게 해냈어! 다음 모험에서 또 만나자."
+  },
+  "d7start": {
+    "who": "l",
+    "text": "드디어 모모의 첫 여행이야! 지금까지 배운 말로 모모를 도와주자."
+  },
+  "d7name": {
+    "who": "l",
+    "text": "새 친구를 만났어. 이름을 어떻게 물어보면 좋을까? 먼저 네가 말해 봐."
+  },
+  "d7self": {
+    "who": "l",
+    "text": "이번에는 친구에게 네 이름을 알려 줘. 네 이름을 넣어 영어로 말해 보자."
+  },
+  "d7request": {
+    "who": "l",
+    "text": "친구가 부탁하는 물건을 듣고 찾아서 건네줘."
+  },
+  "d7read": {
+    "who": "l",
+    "text": "이번에는 그림을 가리고 글자만 보고 읽어 볼 거야. 먼저 네 힘으로 읽어 봐."
+  },
+  "d7capintro": {
+    "who": "l",
+    "text": "이번에는 처음 보는 단어야! 아는 소리를 하나씩 이어서 읽어 보자."
+  },
+  "d7capmean": {
+    "who": "l",
+    "text": "cap은 모자라는 뜻이야. 모자 그림을 확인해 보자."
+  },
+  "d7farewell": {
+    "who": "l",
+    "text": "이제 친구와 헤어질 시간이야. 어떤 인사를 하면 좋을까?"
+  },
+  "d7end": {
+    "who": "l",
+    "text": "첫 주 모험을 모두 마쳤어! 너는 멋진 영어 탐험가야!"
+  }
+}

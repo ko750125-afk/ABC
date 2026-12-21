@@ -9,6 +9,7 @@ import {
   LockKeyhole,
   Volume2,
 } from "lucide-react";
+import { Weekend, DAY06_END } from "@/components/weekend";
 import { Day05 } from "@/components/day05";
 import { Day04 } from "@/components/day04";
 import { Day03 } from "@/components/day03";
@@ -137,6 +138,29 @@ function Egg({ done }: { done: () => void }) {
   );
 }
 export default function Page() {
+  const [weekend, setWeekend] = useState<6 | 7 | null>(null);
+  const [day5Done, setDay5Done] = useState(false),
+    [day5When, setDay5When] = useState("");
+  const [day6Done, setDay6Done] = useState(false),
+    [day6When, setDay6When] = useState("");
+  function readDay5() {
+    try {
+      const p = JSON.parse(
+        localStorage.getItem("abc.island.day05.v1") || "null",
+      );
+      setDay5Done(!!p?.done || p?.index >= 34);
+      setDay5When(p?.completedAt || "");
+    } catch {}
+  }
+  function readDay6() {
+    try {
+      const p = JSON.parse(
+        localStorage.getItem("abc.island.day06.v1") || "null",
+      );
+      setDay6Done(!!p?.done || p?.index >= DAY06_END);
+      setDay6When(p?.completedAt || "");
+    } catch {}
+  }
   const [day5, setDay5] = useState(false);
   const [day4Done, setDay4Done] = useState(false),
     [day4When, setDay4When] = useState("");
@@ -192,6 +216,8 @@ export default function Page() {
       readDay2();
       readDay3();
       readDay4();
+      readDay5();
+      readDay6();
       const p = readDay();
       update(p);
       setPos(p);
@@ -346,7 +372,26 @@ export default function Page() {
       />
     );
   }
-  if (day5) return <Day05 exit={() => setDay5(false)} />;
+  if (weekend)
+    return (
+      <Weekend
+        key={weekend}
+        day={weekend}
+        exit={() => {
+          setWeekend(null);
+          readDay6();
+        }}
+      />
+    );
+  if (day5)
+    return (
+      <Day05
+        exit={() => {
+          setDay5(false);
+          readDay5();
+        }}
+      />
+    );
   if (day4)
     return (
       <Day04
@@ -560,6 +605,64 @@ export default function Page() {
               </span>
             </div>
             {!ready || !day4Done || (day4When !== "" && day4When === day) ? (
+              <LockKeyhole aria-label="잠김" />
+            ) : (
+              <ChevronRight />
+            )}
+          </button>
+          <button
+            className="write-link"
+            disabled={
+              !ready || !day5Done || (day5When !== "" && day5When === day)
+            }
+            onClick={() => {
+              unlock();
+              setWeekend(6);
+            }}
+          >
+            <img src="/art/d6-shop.webp" alt="" />
+            <div>
+              <strong>DAY 06 · 가게 열기</strong>
+              <span>
+                {!ready
+                  ? "진도를 불러오는 중이에요"
+                  : !day5Done
+                    ? "DAY 05를 마치면 열려요"
+                    : day5When === day
+                      ? "내일 새로운 모험이 열려요"
+                      : "가게 놀이 · 부탁하고 건네기"}
+              </span>
+            </div>
+            {!ready || !day5Done || (day5When !== "" && day5When === day) ? (
+              <LockKeyhole aria-label="잠김" />
+            ) : (
+              <ChevronRight />
+            )}
+          </button>
+          <button
+            className="write-link"
+            disabled={
+              !ready || !day6Done || (day6When !== "" && day6When === day)
+            }
+            onClick={() => {
+              unlock();
+              setWeekend(7);
+            }}
+          >
+            <img src="/art/d7-path.webp" alt="" />
+            <div>
+              <strong>DAY 07 · 모모의 첫 여행</strong>
+              <span>
+                {!ready
+                  ? "진도를 불러오는 중이에요"
+                  : !day6Done
+                    ? "DAY 06을 마치면 열려요"
+                    : day6When === day
+                      ? "내일 새로운 모험이 열려요"
+                      : "첫 주 종합 모험 · 읽고 말하기"}
+              </span>
+            </div>
+            {!ready || !day6Done || (day6When !== "" && day6When === day) ? (
               <LockKeyhole aria-label="잠김" />
             ) : (
               <ChevronRight />

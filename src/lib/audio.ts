@@ -5,8 +5,9 @@ import day02 from "./day02-lines.json";
 import day03 from "./day03-lines.json";
 import day04 from "./day04-lines.json";
 import day05 from "./day05-lines.json";
+import weekend from "./weekend-lines.json";
 import legacy from "./lines.json";
-const lines = { ...legacy, ...day, ...day02, ...day03, ...day04, ...day05 };
+const lines = { ...legacy, ...day, ...day02, ...day03, ...day04, ...day05, ...weekend };
 export type Key = keyof typeof lines;
 export type Cue = {
   id: Key | "wait" | "hide" | "reveal";
@@ -100,7 +101,9 @@ export function unlock() {
 export function decode(k: Key) {
   if (!buffers.has(k)) {
     const promise = fetch(
-      Object.hasOwn(day05, k)
+      Object.hasOwn(weekend, k)
+        ? "/weekend/" + k + ".wav"
+        : Object.hasOwn(day05, k)
         ? "/day05/" + k + ".wav"
         : Object.hasOwn(day04, k)
         ? "/day04/" + k + ".wav"

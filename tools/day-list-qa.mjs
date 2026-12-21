@@ -8,7 +8,7 @@ try {
   const errors=[]; p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+':'+r.url())});
   await p.goto(origin);await p.evaluate(()=>localStorage.clear());await p.reload();
   await p.locator('.start:enabled').waitFor();
-  for(let day=2;day<=5;day++){
+  for(let day=2;day<=7;day++){
    const btn=p.getByRole('button',{name:new RegExp('^DAY 0'+day)});await btn.waitFor();assert(await btn.isDisabled());
    assert((await btn.innerText()).includes('DAY 0'+(day-1)));
   }
@@ -19,9 +19,11 @@ try {
    localStorage.setItem('abc.island.day02.v1',JSON.stringify({version:2,index:27,record:[],completedAt:'2000-01-01'}));
    localStorage.setItem('abc.island.day03.v1',JSON.stringify({version:2,index:25,record:[],completedAt:'2000-01-01'}));
    localStorage.setItem('abc.island.day04.v1',JSON.stringify({version:2,index:28,record:[],completedAt:'2000-01-01'}));
+   localStorage.setItem('abc.island.day05.v1',JSON.stringify({version:2,index:34,record:[],completedAt:'2000-01-01'}));
+   localStorage.setItem('abc.island.day06.v1',JSON.stringify({version:2,index:21,record:[],done:true,completedAt:'2000-01-01'}));
   });
   await p.reload();await p.locator('.start:enabled').waitFor();
-  for(let day=2;day<=5;day++) assert(await p.getByRole('button',{name:new RegExp('^DAY 0'+day)}).isEnabled());
+  for(let day=2;day<=7;day++) assert(await p.getByRole('button',{name:new RegExp('^DAY 0'+day)}).isEnabled());
   await p.evaluate(()=>{let d=new Date();let today=[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');localStorage.setItem('abc.island.day04.v1',JSON.stringify({version:2,index:28,record:[],completedAt:today}))});
   await p.reload();await p.locator('.start:enabled').waitFor();
   const day5=p.getByRole('button',{name:/^DAY 05/});assert(await day5.isDisabled());assert((await day5.innerText()).includes('내일'));
