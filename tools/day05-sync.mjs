@@ -14,7 +14,7 @@ try {
  window.drawlog=[];const old=CanvasRenderingContext2D.prototype.drawImage;
  CanvasRenderingContext2D.prototype.drawImage=function(im,...args){let n=im.src?.match(/(cocohead\d|lumihead\d|d5-sprite-(?:dog|duck))/);if(n)window.drawlog.push(n[1]);return old.call(this,im,...args)};
  });
- await p.getByRole("button",{name:/DAY 05/}).click();
+ await p.getByRole("button",{name:/^DAY 05/}).click();
  await p.getByRole("button",{name:"다음 모험"}).waitFor();
  await p.waitForFunction(()=>!document.querySelector("button.primary")?.disabled,null,{timeout:70000});
  const log=await p.evaluate(()=>[...new Set(window.drawlog)]);

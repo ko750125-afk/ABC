@@ -138,8 +138,17 @@ function Egg({ done }: { done: () => void }) {
 }
 export default function Page() {
   const [day5, setDay5] = useState(false);
-  const [day4Done, setDay4Done] = useState(false), [day4When, setDay4When] = useState("");
-  function readDay4() { try { const p = JSON.parse(localStorage.getItem("abc.island.day04.v1") || "null"); setDay4Done(!!p?.done || p?.index >= 28); setDay4When(p?.completedAt || ""); } catch {} }
+  const [day4Done, setDay4Done] = useState(false),
+    [day4When, setDay4When] = useState("");
+  function readDay4() {
+    try {
+      const p = JSON.parse(
+        localStorage.getItem("abc.island.day04.v1") || "null",
+      );
+      setDay4Done(!!p?.done || p?.index >= 28);
+      setDay4When(p?.completedAt || "");
+    } catch {}
+  }
   const [day4, setDay4] = useState(false);
   const [day3Done, setDay3Done] = useState(false),
     [day3When, setDay3When] = useState("");
@@ -338,7 +347,15 @@ export default function Page() {
     );
   }
   if (day5) return <Day05 exit={() => setDay5(false)} />;
-  if (day4) return <Day04 exit={() => { setDay4(false); readDay4(); }} />;
+  if (day4)
+    return (
+      <Day04
+        exit={() => {
+          setDay4(false);
+          readDay4();
+        }}
+      />
+    );
   if (day3)
     return (
       <Day03
@@ -434,76 +451,120 @@ export default function Page() {
               <img className="pet" src="/art/momo.webp" alt="친구가 된 모모" />
             )}
           </section>
-          {complete && (
-            <button
-              className="write-link"
-              disabled={progress.date === day}
-              onClick={() => {
-                unlock();
-                setDay2(true);
-              }}
-            >
-              <img src="/art/d2-tiger.webp" alt="" />
-              <div>
-                <strong>DAY 02 · 사라진 T</strong>
-                <span>
-                  {progress.date === day
-                    ? "내일 새로운 모험이 열려요"
-                    : "T t · M m · 호랑이와 보물 지도"}
-                </span>
-              </div>
+          <button
+            className="write-link"
+            disabled={!ready || !complete || progress.date === day}
+            onClick={() => {
+              unlock();
+              setDay2(true);
+            }}
+          >
+            <img src="/art/d2-tiger.webp" alt="" />
+            <div>
+              <strong>DAY 02 · 사라진 T</strong>
+              <span>
+                {!ready
+                  ? "진도를 불러오는 중이에요"
+                  : !complete
+                    ? "DAY 01을 마치면 열려요"
+                    : progress.date === day
+                      ? "내일 새로운 모험이 열려요"
+                      : "T t · M m · 호랑이와 보물 지도"}
+              </span>
+            </div>
+            {!ready || !complete || progress.date === day ? (
+              <LockKeyhole aria-label="잠김" />
+            ) : (
               <ChevronRight />
-            </button>
-          )}
-          {day2Done && (
-            <button
-              className="write-link"
-              disabled={day2When !== "" && day2When === day}
-              onClick={() => {
-                unlock();
-                setDay3(true);
-              }}
-            >
-              <img src="/art/d3-pig.webp" alt="" />
-              <div>
-                <strong>DAY 03 · 보물 지도</strong>
-                <span>
-                  {day2When === day
-                    ? "내일 새로운 모험이 열려요"
-                    : "S s · P p · 돼지를 찾아보자"}
-                </span>
-              </div>
+            )}
+          </button>
+          <button
+            className="write-link"
+            disabled={
+              !ready || !day2Done || (day2When !== "" && day2When === day)
+            }
+            onClick={() => {
+              unlock();
+              setDay3(true);
+            }}
+          >
+            <img src="/art/d3-pig.webp" alt="" />
+            <div>
+              <strong>DAY 03 · 보물 지도</strong>
+              <span>
+                {!ready
+                  ? "진도를 불러오는 중이에요"
+                  : !day2Done
+                    ? "DAY 02를 마치면 열려요"
+                    : day2When === day
+                      ? "내일 새로운 모험이 열려요"
+                      : "S s · P p · 돼지를 찾아보자"}
+              </span>
+            </div>
+            {!ready || !day2Done || (day2When !== "" && day2When === day) ? (
+              <LockKeyhole aria-label="잠김" />
+            ) : (
               <ChevronRight />
-            </button>
-          )}
-          {day3Done && (
-            <button
-              className="write-link"
-              disabled={day3When !== "" && day3When === day}
-              onClick={() => {
-                unlock();
-                setDay4(true);
-              }}
-            >
-              <img src="/art/d4-insect.webp" alt="" />
-              <div>
-                <strong>DAY 04 · 곤충 탐정</strong>
-                <span>
-                  {day3When === day
-                    ? "내일 새로운 모험이 열려요"
-                    : "I i · N n · 곤충 탐정 놀이"}
-                </span>
-              </div>
+            )}
+          </button>
+          <button
+            className="write-link"
+            disabled={
+              !ready || !day3Done || (day3When !== "" && day3When === day)
+            }
+            onClick={() => {
+              unlock();
+              setDay4(true);
+            }}
+          >
+            <img src="/art/d4-insect.webp" alt="" />
+            <div>
+              <strong>DAY 04 · 곤충 탐정</strong>
+              <span>
+                {!ready
+                  ? "진도를 불러오는 중이에요"
+                  : !day3Done
+                    ? "DAY 03을 마치면 열려요"
+                    : day3When === day
+                      ? "내일 새로운 모험이 열려요"
+                      : "I i · N n · 곤충 탐정 놀이"}
+              </span>
+            </div>
+            {!ready || !day3Done || (day3When !== "" && day3When === day) ? (
+              <LockKeyhole aria-label="잠김" />
+            ) : (
               <ChevronRight />
-            </button>
-          )}
-          {day4Done && (
-            <button className="write-link" disabled={day4When !== "" && day4When === day} onClick={() => { unlock(); setDay5(true); }}>
-              <img src="/art/d5-dog.webp" alt="" />
-              <div><strong>DAY 05 · 섬의 동물원</strong><span>{day4When === day ? "내일 새로운 모험이 열려요" : "D d · O o · 동물 친구들을 만나자"}</span></div>
+            )}
+          </button>
+          <button
+            className="write-link"
+            disabled={
+              !ready || !day4Done || (day4When !== "" && day4When === day)
+            }
+            onClick={() => {
+              unlock();
+              setDay5(true);
+            }}
+          >
+            <img src="/art/d5-dog.webp" alt="" />
+            <div>
+              <strong>DAY 05 · 섬의 동물원</strong>
+              <span>
+                {!ready
+                  ? "진도를 불러오는 중이에요"
+                  : !day4Done
+                    ? "DAY 04를 마치면 열려요"
+                    : day4When === day
+                      ? "내일 새로운 모험이 열려요"
+                      : "D d · O o · 동물 친구들을 만나자"}
+              </span>
+            </div>
+            {!ready || !day4Done || (day4When !== "" && day4When === day) ? (
+              <LockKeyhole aria-label="잠김" />
+            ) : (
               <ChevronRight />
-            </button>
-          )}
+            )}
+          </button>
           {complete && <ResultCard record={progress} />}
           <a href="#writing" className="write-link" aria-label="알파벳 쓰기">
             <img src="/art/writing.webp" alt="" />

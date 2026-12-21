@@ -125,7 +125,7 @@ try {
     localStorage.removeItem("abc.island.day03.v1");
   });
   await p.reload();
-  await p.getByRole("button", { name: /DAY 03/ }).click();
+  await p.getByRole("button", { name: /^DAY 03/ }).click();
   for (let i = 0; i < 26; i++) {
     await p.waitForFunction(
       (expected) =>
@@ -152,7 +152,7 @@ try {
     if (i === 12) {
       await p.getByRole("button", { name: "쉬었다 할래" }).click();
       await p.reload();
-      await p.getByRole("button", { name: /DAY 03/ }).click();
+      await p.getByRole("button", { name: /^DAY 03/ }).click();
       await p.getByRole("button", { name: "계속할래" }).click();
       continue;
     }

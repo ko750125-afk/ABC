@@ -38,7 +38,7 @@ try {
       );
     });
     await p.reload();
-    await p.getByRole("button", { name: /DAY 02/ }).click();
+    await p.getByRole("button", { name: /^DAY 02/ }).click();
     await p.getByRole("button", { name: "cat 단어 듣기" }).waitFor();
     await p
       .getByRole("button", { name: "다음으로" })
@@ -66,7 +66,7 @@ try {
       ),
     );
     await p.reload();
-    await p.getByRole("button", { name: /DAY 02/ }).click();
+    await p.getByRole("button", { name: /^DAY 02/ }).click();
     await p.getByText("DAY 02 모험 완료!").waitFor();
     assert(await p.getByText("혼자 고른 문제 1 / 2").isVisible());
     await p.getByRole("button", { name: "cat·mat 다시 연습" }).click();
@@ -82,7 +82,7 @@ try {
       ),
     );
     await p.reload();
-    await p.getByRole("button", { name: /DAY 02/ }).click();
+    await p.getByRole("button", { name: /^DAY 02/ }).click();
     await p.getByRole("button", { name: "cat 단어 듣기" }).waitFor();
     await p.waitForTimeout(1500);
     await p.screenshot({

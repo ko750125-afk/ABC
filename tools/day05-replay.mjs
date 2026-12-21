@@ -7,13 +7,13 @@ try{
  localStorage.setItem("abc.island.day03.v1",JSON.stringify({index:25,completedAt:"2000-01-01"}));
  localStorage.setItem("abc.island.day04.v1",JSON.stringify({index:28,record:[],completedAt:"2000-01-01"}));
  });
- await p.reload();await p.getByRole("button",{name:/DAY 04/}).click();await p.getByRole("button",{name:"다시 하기"}).click();
- await p.getByRole("button",{name:"모험 홈"}).click();assert(await p.getByRole("button",{name:/DAY 05/}).isEnabled());
+ await p.reload();await p.getByRole("button",{name:/^DAY 04/}).click();await p.getByRole("button",{name:"다시 하기"}).click();
+ await p.getByRole("button",{name:"모험 홈"}).click();assert(await p.getByRole("button",{name:/^DAY 05/}).isEnabled());
  let data=await p.evaluate(()=>JSON.parse(localStorage.getItem("abc.island.day04.v1")));
  assert.equal(data.index,0);assert.equal(data.done,true);assert.equal(data.completedAt,"2000-01-01");
  await p.evaluate(()=>localStorage.setItem("abc.island.day04.v1",JSON.stringify({index:28,record:[]})));await p.reload();
- await p.getByRole("button",{name:/DAY 04/}).click();await p.getByRole("button",{name:"다시 하기"}).click();await p.getByRole("button",{name:"모험 홈"}).click();
- assert(await p.getByRole("button",{name:/DAY 05/}).isEnabled());
+ await p.getByRole("button",{name:/^DAY 04/}).click();await p.getByRole("button",{name:"다시 하기"}).click();await p.getByRole("button",{name:"모험 홈"}).click();
+ assert(await p.getByRole("button",{name:/^DAY 05/}).isEnabled());
  data=await p.evaluate(()=>JSON.parse(localStorage.getItem("abc.island.day04.v1")));assert.equal(data.done,true);assert(!data.completedAt);
  console.log("Completed DAY04 replay retains DAY05 access, including legacy records");
 }finally{await b.close()}

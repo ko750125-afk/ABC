@@ -16,7 +16,7 @@ try{
    CanvasRenderingContext2D.prototype.drawImage=function(im,...args){let m=im.src?.match(/cocohead(\d)/);if(m)window.recorded.push(["pose",+m[1]]);return f.call(this,im,...args)};
    new MutationObserver(()=>{let a=document.querySelector(".blend-letters .sounding");if(a)window.recorded.push(["letter",a.textContent])}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
   });
-  await p.getByRole("button",{name:/DAY 05/}).click();
+  await p.getByRole("button",{name:/^DAY 05/}).click();
   await p.getByRole("button",{name:"다음으로"}).click({timeout:45000});
   const log=await p.evaluate(()=>window.recorded),order=[...new Set(log.filter(x=>x[0]==="letter").map(x=>x[1]))],poses=[...new Set(log.filter(x=>x[0]==="pose").map(x=>x[1]))];
   assert.deepEqual(order,[...word,word]);assert(poses.some(v=>v>0&&v<6));assert.deepEqual(errors,[]);
