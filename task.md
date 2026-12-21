@@ -42,3 +42,9 @@
 - [x] 코코·삐오·루미 Gemini 대사 및 발음 확인
 - [x] Ss·Pp 쓰기, 네 단어, map 읽기, I see a pig 말하기와 복습
 - [x] 이어하기, 일일 개방, 모바일·데스크톱 검증 및 배포
+
+## DAY 04 곤충 탐정
+- [x] Google Flow의 학습·평가 그림 및 동작용 소품 제작
+- [x] Gemini 대사, 글자 이름과 발음 분할·검증
+- [x] Ii·Nn 쓰기, ink·insect·net·nest, 질문과 답, pan→pin 읽기
+- [x] 모바일·데스크톱 전체 검증과 배포

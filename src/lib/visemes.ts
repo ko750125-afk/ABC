@@ -1,6 +1,29 @@
 // Seconds within the trimmed takes. 0 seals, 4 rounds, 5 narrows.
 // Silence and jaw opening still follow the actual PCM, including at slow speed.
 const shapes: Record<string, number[][]> = {
+  d4vA: [[0, 2, 3]],
+  d4vI: [[0, 2, 5]],
+  d4panBlend: [
+    [0.08, 0.2, 0],
+    [0.22, 0.52, 3],
+  ],
+  d4pinBlend: [
+    [0.08, 0.2, 0],
+    [0.22, 0.52, 5],
+  ],
+  d4ink: [[0.2, 0.4, 5]],
+  d4insect: [[0.15, 0.35, 5]],
+  d4I: [[0.1, 0.45, 3]],
+  d4net: [[0.2, 0.4, 5]],
+  d4nest: [[0.2, 0.4, 5]],
+  d4N: [[0.1, 0.35, 5]],
+  d4yes: [[0.1, 0.3, 5]],
+  d4no: [[0.15, 0.5, 4]],
+  d4pin: [
+    [0.1, 0.2, 0],
+    [0.22, 0.5, 5],
+  ],
+
   d3pig: [
     [0.25, 0.4, 0],
     [0.42, 0.65, 5],

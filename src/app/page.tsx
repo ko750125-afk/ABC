@@ -9,6 +9,7 @@ import {
   LockKeyhole,
   Volume2,
 } from "lucide-react";
+import { Day04 } from "@/components/day04";
 import { Day03 } from "@/components/day03";
 import { Day02 } from "@/components/day02";
 import { Writing } from "@/components/writing";
@@ -135,6 +136,18 @@ function Egg({ done }: { done: () => void }) {
   );
 }
 export default function Page() {
+  const [day4, setDay4] = useState(false);
+  const [day3Done, setDay3Done] = useState(false),
+    [day3When, setDay3When] = useState("");
+  function readDay3() {
+    try {
+      const p = JSON.parse(
+        localStorage.getItem("abc.island.day03.v1") || "null",
+      );
+      setDay3Done(p?.index >= 25);
+      setDay3When(p?.completedAt || "");
+    } catch {}
+  }
   const [day3, setDay3] = useState(false);
   const [day2Done, setDay2Done] = useState(false);
   const [day2When, setDay2When] = useState("");
@@ -164,6 +177,7 @@ export default function Page() {
     };
     const id = requestAnimationFrame(() => {
       readDay2();
+      readDay3();
       const p = readDay();
       update(p);
       setPos(p);
@@ -318,7 +332,16 @@ export default function Page() {
       />
     );
   }
-  if (day3) return <Day03 exit={() => setDay3(false)} />;
+  if (day4) return <Day04 exit={() => setDay4(false)} />;
+  if (day3)
+    return (
+      <Day03
+        exit={() => {
+          setDay3(false);
+          readDay3();
+        }}
+      />
+    );
   if (day2)
     return (
       <Day02
@@ -442,6 +465,27 @@ export default function Page() {
                   {day2When === day
                     ? "내일 새로운 모험이 열려요"
                     : "S s · P p · 돼지를 찾아보자"}
+                </span>
+              </div>
+              <ChevronRight />
+            </button>
+          )}
+          {day3Done && (
+            <button
+              className="write-link"
+              disabled={day3When !== "" && day3When === day}
+              onClick={() => {
+                unlock();
+                setDay4(true);
+              }}
+            >
+              <img src="/art/d4-insect.webp" alt="" />
+              <div>
+                <strong>DAY 04 · 곤충 탐정</strong>
+                <span>
+                  {day3When === day
+                    ? "내일 새로운 모험이 열려요"
+                    : "I i · N n · 곤충 탐정 놀이"}
                 </span>
               </div>
               <ChevronRight />

@@ -3,8 +3,9 @@ import { scenes, type Scene } from "./course";
 import day from "./day-lines.json";
 import day02 from "./day02-lines.json";
 import day03 from "./day03-lines.json";
+import day04 from "./day04-lines.json";
 import legacy from "./lines.json";
-const lines = { ...legacy, ...day, ...day02, ...day03 };
+const lines = { ...legacy, ...day, ...day02, ...day03, ...day04 };
 export type Key = keyof typeof lines;
 export type Cue = {
   id: Key | "wait" | "hide" | "reveal";
@@ -98,13 +99,15 @@ export function unlock() {
 export function decode(k: Key) {
   if (!buffers.has(k)) {
     const promise = fetch(
-      Object.hasOwn(day03, k)
-        ? "/day03/" + k + ".wav"
-        : Object.hasOwn(day02, k)
-          ? "/day02/" + k + ".wav"
-          : Object.hasOwn(day, k)
-            ? "/day01/" + k + ".wav"
-            : voicePack.folder + k + "." + voicePack.ext,
+      Object.hasOwn(day04, k)
+        ? "/day04/" + k + ".wav"
+        : Object.hasOwn(day03, k)
+          ? "/day03/" + k + ".wav"
+          : Object.hasOwn(day02, k)
+            ? "/day02/" + k + ".wav"
+            : Object.hasOwn(day, k)
+              ? "/day01/" + k + ".wav"
+              : voicePack.folder + k + "." + voicePack.ext,
     )
       .then((r) => r.arrayBuffer())
       .then((b) => ctx.decodeAudioData(b))

@@ -1534,3 +1534,11 @@ h2,
     min-width: 96px;
   }
 }
+
+.pick.answers-speech button {
+  font: 900 clamp(18px, 3.2vw, 27px)/1.2 var(--number);
+  width: min(42%, 260px);
+  aspect-ratio: 2/1;
+  padding: 12px;
+  border-radius: 24px;
+}

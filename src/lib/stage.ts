@@ -2,6 +2,11 @@ import { dialogue, type Mode, type Shot } from "./audio";
 import { articulation } from "./visemes";
 type Atlas = Record<string, HTMLImageElement>;
 const ids = [
+  "d4-sprite-ink",
+  "d4-sprite-insect",
+  "d4-sprite-net",
+  "d4-sprite-nest",
+  "d4-sprite-pin",
   "d3-sprite-sun",
   "d3-sprite-sock",
   "d3-sprite-pig",
@@ -329,43 +334,94 @@ export function draw(
       return;
     }
     if (mode === "day02") {
-      const name = ["d3sun", "d3seeSun"].includes(id)
-        ? "d3-sprite-sun"
-        : ["d3sock", "d3find", "d3teachS"].includes(id)
-          ? "d3-sprite-sock"
-          : ["d3pig", "d3oh", "d3seePig", "d3pigIntro", "d3say"].includes(id)
-            ? "d3-sprite-pig"
-            : ["d3pan", "d3teachP"].includes(id)
-              ? "d3-sprite-pan"
-              : ["d3map", "d3read", "d3start", "d3finish"].includes(id)
-                ? "d2-sprite-map"
-                : id.startsWith("d2tiger") || id === "d2find"
-                  ? "d2-sprite-tiger"
-                  : id === "d2tent" || id === "d2look" || id === "d2teachT"
-                    ? "d2-sprite-tent"
-                    : id === "d2map" || id === "d2end"
-                      ? "d2-sprite-map"
-                      : id === "d2mat" || id === "d2teachM"
-                        ? "d2-sprite-mat"
-                        : id === "d2cat" ||
-                            ["blendK", "blendA", "blendT", "blendCat"].includes(
-                              id,
-                            ) ||
-                            id === "d2catword"
-                          ? "cat"
-                          : [
-                                "blendM",
-                                "blendA2",
-                                "blendT2",
-                                "blendMat",
-                              ].includes(id) || id === "d2matword"
-                            ? "d2-sprite-mat"
-                            : "momo";
+      const name = ["d4ink", "d4inkIntro", "d4Iteach"].includes(id)
+        ? "d4-sprite-ink"
+        : ["d4insect", "d4look"].includes(id)
+          ? "d4-sprite-insect"
+          : ["d4net", "d4Nintro"].includes(id)
+            ? "d4-sprite-net"
+            : id === "d4nest"
+              ? "d4-sprite-nest"
+              : ["d4pin", "d4pinExplain", "d4pinBlend", "d4vI"].includes(id)
+                ? "d4-sprite-pin"
+                : ["d4pan", "d4panBlend", "d4vA", "d4read"].includes(id)
+                  ? "d3-sprite-pan"
+                  : [
+                        "d4question",
+                        "d4guess",
+                        "d4yes",
+                        "d4no",
+                        "d4ask",
+                      ].includes(id)
+                    ? "cat"
+                    : ["d3sun", "d3seeSun"].includes(id)
+                      ? "d3-sprite-sun"
+                      : ["d3sock", "d3find", "d3teachS"].includes(id)
+                        ? "d3-sprite-sock"
+                        : [
+                              "d3pig",
+                              "d3oh",
+                              "d3seePig",
+                              "d3pigIntro",
+                              "d3say",
+                            ].includes(id)
+                          ? "d3-sprite-pig"
+                          : ["d3pan", "d3teachP"].includes(id)
+                            ? "d3-sprite-pan"
+                            : [
+                                  "d3map",
+                                  "d3read",
+                                  "d3start",
+                                  "d3finish",
+                                ].includes(id)
+                              ? "d2-sprite-map"
+                              : id.startsWith("d2tiger") || id === "d2find"
+                                ? "d2-sprite-tiger"
+                                : id === "d2tent" ||
+                                    id === "d2look" ||
+                                    id === "d2teachT"
+                                  ? "d2-sprite-tent"
+                                  : id === "d2map" || id === "d2end"
+                                    ? "d2-sprite-map"
+                                    : id === "d2mat" || id === "d2teachM"
+                                      ? "d2-sprite-mat"
+                                      : id === "d2cat" ||
+                                          [
+                                            "blendK",
+                                            "blendA",
+                                            "blendT",
+                                            "blendCat",
+                                          ].includes(id) ||
+                                          id === "d2catword"
+                                        ? "cat"
+                                        : [
+                                              "blendM",
+                                              "blendA2",
+                                              "blendT2",
+                                              "blendMat",
+                                            ].includes(id) || id === "d2matword"
+                                          ? "d2-sprite-mat"
+                                          : "momo";
       const enter = ease(e / 0.7),
         jump = sin(PI * Math.min(1, Math.max(0, e / 1.1)));
       actor(true, 220, 480, 0.86);
       actor(false, 975, 480, 0.81);
-      if (id !== "d3pigIntro")
+      if (id === "d4inkIntro" || id === "d4Nintro") {
+        sprite(
+          id === "d4inkIntro" ? "d4-sprite-ink" : "d4-sprite-net",
+          515,
+          410,
+          220,
+          0.03 * sin(t * 4),
+        );
+        sprite(
+          id === "d4inkIntro" ? "d4-sprite-insect" : "d4-sprite-nest",
+          695,
+          410 - 15 * Math.abs(sin(t * 4)),
+          220,
+          -0.03 * sin(t * 4),
+        );
+      } else if (id !== "d3pigIntro")
         sprite(
           name,
           600,
@@ -373,8 +429,37 @@ export function draw(
           300 + 70 * enter + 24 * open,
           0.035 * sin(t * 4),
         );
-      if (["d2pip", "d2find", "d2bye", "d3pip", "d3oh", "d3byeP"].includes(id))
+      if (
+        [
+          "d2pip",
+          "d2find",
+          "d2bye",
+          "d3pip",
+          "d3oh",
+          "d3byeP",
+          "d4look",
+          "d4guess",
+          "d4yesP",
+          "d4noP",
+          "d4byeP",
+        ].includes(id)
+      )
         pip(610, 235 - 45 * jump, 230 + open * 30, 0.15 * sin(t * 7));
+      if (["d4I", "d4N", "d4ink", "d4insect", "d4net", "d4nest"].includes(id))
+        title(
+          (
+            {
+              d4I: "I i",
+              d4N: "N n",
+              d4ink: "ink",
+              d4insect: "insect",
+              d4net: "net",
+              d4nest: "nest",
+            } as Record<string, string>
+          )[id],
+          110,
+          82,
+        );
       if (["d3S", "d3P", "d3sun", "d3sock", "d3pig", "d3pan"].includes(id))
         title(
           (

@@ -1,0 +1,130 @@
+{
+  "d4hello": {
+    "who": "c",
+    "text": "Hello!"
+  },
+  "d4ink": {
+    "who": "c",
+    "text": "Ink."
+  },
+  "d4insect": {
+    "who": "c",
+    "text": "An insect."
+  },
+  "d4I": {
+    "who": "c",
+    "text": "I."
+  },
+  "d4net": {
+    "who": "c",
+    "text": "A net."
+  },
+  "d4nest": {
+    "who": "c",
+    "text": "A nest."
+  },
+  "d4N": {
+    "who": "c",
+    "text": "N."
+  },
+  "d4question": {
+    "who": "c",
+    "text": "Is it a cat?"
+  },
+  "d4yes": {
+    "who": "c",
+    "text": "Yes, it is."
+  },
+  "d4no": {
+    "who": "c",
+    "text": "No, it isn't."
+  },
+  "d4pan": {
+    "who": "c",
+    "text": "Pan."
+  },
+  "d4pin": {
+    "who": "c",
+    "text": "Pin."
+  },
+  "d4bye": {
+    "who": "c",
+    "text": "See you!"
+  },
+  "d4look": {
+    "who": "b",
+    "text": "Look!"
+  },
+  "d4guess": {
+    "who": "b",
+    "text": "Is it a cat?"
+  },
+  "d4yesP": {
+    "who": "b",
+    "text": "Yes, it is!"
+  },
+  "d4noP": {
+    "who": "b",
+    "text": "No, it isn't!"
+  },
+  "d4byeP": {
+    "who": "b",
+    "text": "Bye!"
+  },
+  "d4start": {
+    "who": "l",
+    "text": "오늘은 곤충 탐정이 되어 보자! 누가 여기 지나갔을까?"
+  },
+  "d4inkIntro": {
+    "who": "l",
+    "text": "파란 잉크 옆에 작은 곤충이 있어! 두 단어의 첫소리를 잘 들어 봐."
+  },
+  "d4Iteach": {
+    "who": "l",
+    "text": "두 단어의 첫 글자 이름은 I야. 소리는 글자 이름과 다르니까 잘 들어 봐."
+  },
+  "d4trace": {
+    "who": "l",
+    "text": "숫자와 움직이는 점을 따라 큰 글자와 작은 글자를 써 보자."
+  },
+  "d4Nintro": {
+    "who": "l",
+    "text": "그물이랑 둥지가 보이네! 두 단어는 같은 소리로 시작해."
+  },
+  "d4pause": {
+    "who": "l",
+    "text": "잠깐 쉬었다가 탐정 놀이를 계속하자!"
+  },
+  "d4ask": {
+    "who": "l",
+    "text": "고양이인지 물어보는 거야. 맞으면 예스, 아니면 노로 대답해 봐."
+  },
+  "d4read": {
+    "who": "l",
+    "text": "어제 만난 팬이라는 단어야. 가운데 소리를 바꾸면 어떤 단어가 될까?"
+  },
+  "d4pinExplain": {
+    "who": "l",
+    "text": "가운데 글자를 바꿨더니 핀이 되었어! 그림과 연결해 보자."
+  },
+  "d4end": {
+    "who": "l",
+    "text": "잘했어, 꼬마 탐정! 다음 모험에서도 함께하자!"
+  },
+  "d4vA": {
+    "who": "c",
+    "text": "a"
+  },
+  "d4vI": {
+    "who": "c",
+    "text": "i"
+  },
+  "d4panBlend": {
+    "who": "c",
+    "text": "pan"
+  },
+  "d4pinBlend": {
+    "who": "c",
+    "text": "pin"
+  }
+}
