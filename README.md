@@ -67,3 +67,5 @@ node tools/writing-preview.mjs
 - Tt와 Mm을 각각 쓰고 tiger, tent, map, mat을 듣는다. cat의 마지막 글자와 mat의 첫 글자를 찾고 "What’s this?"와 "It’s a cat."을 연습한다.
 - Gemini 22개 대사 원본을 캐릭터별 세 번 생성해 분할했다. 대사 재생에 따라 캐릭터의 입과 몸이 움직이며 소품과 단어가 등장한다.
 - 완료된 DAY 01의 다음 날 DAY 02 버튼이 열린다. 중간에 쉬고 같은 기기에서 이어서 할 수 있다.
+
+DAY 02의 cat·mat에서는 각 글자를 눌러 소리를 듣거나, 소리를 차례로 듣고 단어를 이어 읽을 수 있다. DAY 02를 이미 마쳤다면 완료 화면의 cat·mat 다시 연습 버튼에서 이용할 수 있다.

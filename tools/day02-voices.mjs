@@ -18,7 +18,7 @@ const cast = { coco: ["c", "hello"], pip: ["b", "ans"], lumi: ["l", "peek"] };
 const groups = Object.fromEntries(
   Object.entries(cast).map(([n, [actor]]) => [
     n,
-    Object.keys(lines).filter((k) => lines[k].who === actor),
+    Object.keys(lines).filter((k) => !k.startsWith("blend") && lines[k].who === actor),
   ]),
 );
 const selected = process.argv.slice(2);
@@ -103,5 +103,3 @@ for (const name of names) {
   renameSync(path + ".tmp", path + ".wav");
   console.log(name, checkWav(bytes, 240), "seconds");
 }
-
-

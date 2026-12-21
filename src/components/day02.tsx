@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Writing } from "./writing";
+import { Blend } from "./blend";
 import { Coach } from "./practice";
 import day02lines from "@/lib/day02-lines.json";
 import { unlock, effect } from "@/lib/audio";
 type Task =
   | { kind: "story"; voice: string; title: string; art?: string }
   | { kind: "write"; letters: string }
+  | { kind: "blend"; word: "cat" | "mat" }
   | {
       kind: "choice";
       voice: string;
@@ -71,6 +73,7 @@ const seq: Task[] = [
     title: "소리를 이어서 읽어 보자",
     art: "cat",
   },
+  { kind: "blend", word: "cat" },
   {
     kind: "choice",
     voice: "d2catword",
@@ -84,6 +87,7 @@ const seq: Task[] = [
     title: "첫소리를 바꾸면?",
     art: "d2-mat",
   },
+  { kind: "blend", word: "mat" },
   {
     kind: "choice",
     voice: "d2matword",
@@ -157,6 +161,7 @@ const label: Record<string, string> = {
 };
 const key = "abc.island.day02.v1";
 export function Day02({ exit }: { exit: () => void }) {
+  const [review, setReview] = useState<"cat" | "mat" | null>(null);
   const [index, setIndex] = useState(0),
     [ready, setReady] = useState(false),
     [line, setLine] = useState(""),
@@ -169,7 +174,15 @@ export function Day02({ exit }: { exit: () => void }) {
       try {
         const p = JSON.parse(localStorage.getItem(key) || "null");
         if (p && Number.isInteger(p.index) && seq[p.index]) {
-          setIndex(p.index);
+          setIndex(
+            p.version === 2
+              ? p.index
+              : p.index >= 15
+                ? p.index + 2
+                : p.index >= 13
+                  ? p.index + 1
+                  : p.index,
+          );
           setRecord(p.record || []);
         }
       } catch {}
@@ -187,7 +200,10 @@ export function Day02({ exit }: { exit: () => void }) {
     setWon(false);
     setReplay(0);
     try {
-      localStorage.setItem(key, JSON.stringify({ index: n, record: v }));
+      localStorage.setItem(
+        key,
+        JSON.stringify({ version: 2, index: n, record: v }),
+      );
     } catch {}
     window.scrollTo(0, 0);
   }
@@ -222,7 +238,15 @@ export function Day02({ exit }: { exit: () => void }) {
             {index + 1} / {seq.length}
           </b>
         </div>
-        {step.kind === "write" ? (
+        {review ? (
+          <Blend
+            key={review}
+            word={review}
+            done={() => setReview(review === "cat" ? "mat" : null)}
+          />
+        ) : step.kind === "blend" ? (
+          <Blend key={index} word={step.word} done={() => next()} />
+        ) : step.kind === "write" ? (
           <Writing key={index} pair={step.letters} exit={() => next()} />
         ) : step.kind === "pause" ? (
           <section className="panel practice">
@@ -244,6 +268,14 @@ export function Day02({ exit }: { exit: () => void }) {
             </p>
             <div className="choiceBar">
               <button onClick={exit}>모험 홈</button>
+              <button
+                onClick={() => {
+                  unlock();
+                  setReview("cat");
+                }}
+              >
+                cat·mat 다시 연습
+              </button>
               <button onClick={startAgain}>다시 하기</button>
             </div>
           </section>

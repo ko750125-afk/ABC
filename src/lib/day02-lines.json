@@ -86,5 +86,37 @@
   "d2end": {
     "who": "l",
     "text": "멋져! 지도에 보물이 표시되어 있어. 다음 모험에서 찾아보자!"
+  },
+  "blendK": {
+    "who": "c",
+    "text": "c"
+  },
+  "blendA": {
+    "who": "c",
+    "text": "a"
+  },
+  "blendT": {
+    "who": "c",
+    "text": "t"
+  },
+  "blendCat": {
+    "who": "c",
+    "text": "cat"
+  },
+  "blendM": {
+    "who": "c",
+    "text": "m"
+  },
+  "blendA2": {
+    "who": "c",
+    "text": "a"
+  },
+  "blendT2": {
+    "who": "c",
+    "text": "t"
+  },
+  "blendMat": {
+    "who": "c",
+    "text": "mat"
   }
 }

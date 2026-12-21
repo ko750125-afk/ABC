@@ -324,9 +324,12 @@ export function draw(
               ? "d2-sprite-map"
               : id === "d2mat" || id === "d2teachM"
                 ? "d2-sprite-mat"
-                : id === "d2cat" || id === "d2catword"
+                : id === "d2cat" ||
+                    ["blendK", "blendA", "blendT", "blendCat"].includes(id) ||
+                    id === "d2catword"
                   ? "cat"
-                  : id === "d2matword"
+                  : ["blendM", "blendA2", "blendT2", "blendMat"].includes(id) ||
+                      id === "d2matword"
                     ? "d2-sprite-mat"
                     : "momo";
       const enter = ease(e / 0.7),

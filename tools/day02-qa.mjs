@@ -97,7 +97,7 @@ try {
   });
   await p.reload();
   await p.getByRole("button", { name: /DAY 02/ }).click();
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 28; i++) {
     await p.waitForFunction(
       (expected) =>
         JSON.parse(localStorage.getItem("abc.island.day02.v1") || '{"index":0}')
@@ -111,7 +111,7 @@ try {
           .index,
     );
     assert.equal(idx, i);
-    console.log("STEP",i);
+    console.log("STEP", i);
     if (i === 0) await snap("opening");
     if ([6, 10].includes(i)) {
       for (const c of i === 6 ? "Tt" : "Mm") {
@@ -126,6 +126,12 @@ try {
       }
       continue;
     }
+    if (i === 13 || i === 16) {
+      await p
+        .getByRole("button", { name: "다음으로" })
+        .click({ timeout: 30000 });
+      continue;
+    }
     if (i === 11) {
       await p.getByRole("button", { name: "쉬었다 할래" }).click();
       await p.reload();
@@ -133,32 +139,32 @@ try {
       await p.getByRole("button", { name: "계속할래" }).click();
       continue;
     }
-    if (i === 25) {
+    if (i === 27) {
       await p.getByText("DAY 02 모험 완료!").waitFor();
       await snap("finish");
       break;
     }
-    if ([2, 16, 17].includes(i)) {
+    if ([2, 18, 19].includes(i)) {
       await p.getByRole("button", { name: "말했어!" }).click();
       continue;
     }
-    if ([4, 5, 8, 9, 13, 15, 18, 19, 20, 21, 22, 23].includes(i)) {
+    if ([4, 5, 8, 9, 14, 17, 20, 21, 22, 23, 24, 25].includes(i)) {
       const answer = {
         4: "tiger",
         5: "tent",
         8: "map",
         9: "mat",
-        13: "t",
-        15: "m",
-        18: "tent",
-        19: "tiger",
-        20: "map",
-        21: "mat",
-        22: "t",
-        23: "m",
+        14: "t",
+        17: "m",
+        20: "tent",
+        21: "tiger",
+        22: "map",
+        23: "mat",
+        24: "t",
+        25: "m",
       }[i];
       await p.locator(".pick button:enabled").first().waitFor();
-      if (i === 18) await snap("quiz");
+      if (i === 20) await snap("quiz");
       const choice =
         answer.length === 1
           ? p.locator(".pick button").filter({ hasText: answer })
@@ -188,5 +194,3 @@ try {
 } finally {
   await browser.close();
 }
-
-

@@ -1,6 +1,20 @@
 // Seconds within the trimmed takes. 0 seals, 4 rounds, 5 narrows.
 // Silence and jaw opening still follow the actual PCM, including at slow speed.
 const shapes: Record<string, number[][]> = {
+  blendK: [[0, 1, 0]],
+  blendT: [[0, 2, 0]],
+  blendT2: [[0, 2, 0]],
+  blendM: [[0, 2, 0]],
+  blendA: [[0, 2, 3]],
+  blendA2: [[0, 2, 3]],
+  blendCat: [
+    [0.12, 0.3, 0],
+    [0.3, 0.65, 3],
+  ],
+  blendMat: [
+    [0.1, 0.28, 0],
+    [0.28, 0.6, 3],
+  ],
   d2what: [
     [0.1, 0.22, 4],
     [0.42, 0.54, 5],
